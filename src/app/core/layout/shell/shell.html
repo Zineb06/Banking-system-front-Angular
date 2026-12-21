@@ -1,0 +1,82 @@
+<div class="layout" [class.menu-open]="menuOpen()">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" [routerLink]="auth.homeUrl()">
+      <span class="brand-mark"><app-icon name="bank" [size]="20" /></span>
+      <span>
+        <strong>Banking System</strong>
+        <small>Fraud-protected banking</small>
+      </span>
+    </a>
+
+    <nav>
+      @for (section of sections(); track section.title) {
+        <p class="nav-title">{{ section.title }}</p>
+        @for (item of section.items; track item.path) {
+          <a class="nav-link" [routerLink]="item.path" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }">
+            <app-icon [name]="item.icon" />
+            {{ item.label }}
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="security-note">
+        <app-icon name="shield-check" [size]="16" />
+        Transfers are screened by real-time fraud detection.
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" class="scrim" aria-label="Close menu" (click)="menuOpen.set(false)"></button>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="btn btn-ghost btn-icon menu-button" aria-label="Open menu" (click)="menuOpen.set(true)">
+        <app-icon name="menu" />
+      </button>
+
+      @if (isMock) {
+        <div class="demo-bar">
+          <span class="demo-badge"><app-icon name="database" [size]="14" /> Demo data</span>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="inboxOpen.set(true)">
+            <app-icon name="mail" [size]="16" /> Inbox
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="resetOpen.set(true)">
+            <app-icon name="refresh" [size]="16" /> Reset
+          </button>
+        </div>
+      }
+
+      <div class="spacer"></div>
+
+      @if (auth.user(); as user) {
+        <div class="user">
+          <span class="avatar">{{ initials() }}</span>
+          <span class="user-text">
+            <strong>{{ user.fullName }}</strong>
+            <small>{{ user.roles.length ? (user.roles[0] | enumLabel) : 'No banking role' }} · {{ user.email }}</small>
+          </span>
+        </div>
+      }
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Sign out" title="Sign out" (click)="auth.logout()">
+        <app-icon name="logout" />
+      </button>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+@if (inboxOpen()) {
+  <app-demo-inbox (closed)="inboxOpen.set(false)" />
+}
+
+@if (resetOpen()) {
+  <app-confirm-dialog title="Reset demo data?" confirmLabel="Reset" [danger]="true"
+    message="Accounts, transfers, OTP emails and audit events go back to their starting state."
+    (confirmed)="resetDemoData()" (cancelled)="resetOpen.set(false)" />
+}
