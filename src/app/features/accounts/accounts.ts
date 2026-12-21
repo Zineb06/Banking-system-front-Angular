@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { Account } from '@core/models/banking.models';
 import { ToastService } from '@core/services/toast.service';
@@ -19,13 +26,30 @@ import { OpenAccountForm } from './open-account/open-account-form';
   selector: 'app-accounts',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AccountCard, Alert, EmptyState, Icon, Modal, PageHeader, Spinner, StatCard, OpenAccountForm,
+    AccountCard,
+    Alert,
+    EmptyState,
+    Icon,
+    Modal,
+    PageHeader,
+    Spinner,
+    StatCard,
+    OpenAccountForm,
   ],
   template: `
     <div class="page">
-      <app-page-header eyebrow="Accounts" title="Your accounts"
-        description="Balances, limits and status of every account you own.">
-        <button actions type="button" class="btn btn-secondary" [disabled]="store.isLoading()" (click)="store.reload()">
+      <app-page-header
+        eyebrow="Accounts"
+        title="Your accounts"
+        description="Balances, limits and status of every account you own."
+      >
+        <button
+          actions
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="store.isLoading()"
+          (click)="store.reload()"
+        >
           <app-icon name="refresh" [size]="16" /> Refresh
         </button>
         <button actions type="button" class="btn btn-primary" (click)="formOpen.set(true)">
@@ -34,14 +58,26 @@ import { OpenAccountForm } from './open-account/open-account-form';
       </app-page-header>
 
       @if (store.error(); as error) {
-        <app-alert tone="danger" title="Accounts could not be loaded">{{ error.message }}</app-alert>
+        <app-alert tone="danger" title="Accounts could not be loaded">{{
+          error.message
+        }}</app-alert>
       }
 
       <section class="grid-3">
         <app-stat-card label="Total balance" [value]="totalBalance()" icon="wallet" />
-        <app-stat-card label="Active" [value]="store.activeAccounts().length" icon="check" tone="info" />
-        <app-stat-card label="Blocked" [value]="blockedCount()" icon="ban"
-          [tone]="blockedCount() ? 'danger' : 'neutral'" hint="Cannot send money" />
+        <app-stat-card
+          label="Active"
+          [value]="store.activeAccounts().length"
+          icon="check"
+          tone="info"
+        />
+        <app-stat-card
+          label="Blocked"
+          [value]="blockedCount()"
+          icon="ban"
+          [tone]="blockedCount() ? 'danger' : 'neutral'"
+          hint="Cannot send money"
+        />
       </section>
 
       @if (store.isLoading() && !store.hasLoaded()) {
@@ -54,17 +90,26 @@ import { OpenAccountForm } from './open-account/open-account-form';
         </section>
       } @else if (!store.error()) {
         <div class="card">
-          <app-empty-state icon="wallet" title="No account yet"
-            message="Open a savings, current or fixed deposit account in a minute.">
-            <button type="button" class="btn btn-primary" (click)="formOpen.set(true)">Open an account</button>
+          <app-empty-state
+            icon="wallet"
+            title="No account yet"
+            message="Open a savings, current or fixed deposit account in a minute."
+          >
+            <button type="button" class="btn btn-primary" (click)="formOpen.set(true)">
+              Open an account
+            </button>
           </app-empty-state>
         </div>
       }
     </div>
 
     @if (formOpen()) {
-      <app-modal title="Open a new account" subtitle="You become the owner of this account." [width]="620"
-        (closed)="closeForm()">
+      <app-modal
+        title="Open a new account"
+        subtitle="You become the owner of this account."
+        [width]="620"
+        (closed)="closeForm()"
+      >
         <app-open-account-form (created)="onCreated($event)" (cancelled)="closeForm()" />
       </app-modal>
     }

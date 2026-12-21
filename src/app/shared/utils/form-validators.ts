@@ -18,7 +18,9 @@ export const moneyValidator: ValidatorFn = (control) => {
 export function differentFrom(siblingName: string, errorKey = 'sameAs'): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const sibling = control.parent?.get(siblingName);
-    return sibling && control.value && control.value === sibling.value ? { [errorKey]: true } : null;
+    return sibling && control.value && control.value === sibling.value
+      ? { [errorKey]: true }
+      : null;
   };
 }
 

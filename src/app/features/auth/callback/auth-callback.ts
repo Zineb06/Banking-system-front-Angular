@@ -10,8 +10,17 @@ import { Spinner } from '@shared/components/spinner/spinner';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, Alert, Spinner],
   styles: `
-    :host { display: grid; place-items: center; min-height: 100vh; padding: var(--space-6); }
-    .box { display: grid; gap: var(--space-4); width: min(440px, 100%); }
+    :host {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: var(--space-6);
+    }
+    .box {
+      display: grid;
+      gap: var(--space-4);
+      width: min(440px, 100%);
+    }
   `,
   template: `
     <div class="box">

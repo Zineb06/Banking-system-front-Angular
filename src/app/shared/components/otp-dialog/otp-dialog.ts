@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, Injector, computed, inject, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  Injector,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { environment } from '@env/environment';
@@ -23,19 +33,54 @@ import { Spinner } from '../spinner/spinner';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule, Alert, Modal, Spinner, AccountNumberPipe, MoneyPipe],
   styles: `
-    .summary { display: grid; gap: 2px; margin-bottom: var(--space-4); padding: var(--space-4); border-radius: var(--radius-md);
-      background: var(--color-surface-muted); text-align: center; }
-    .amount { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
-    .otp-input { width: 100%; height: 60px; text-align: center; font-family: var(--font-mono); font-size: 1.8rem;
-      letter-spacing: .5em; padding-left: .5em; }
-    .demo { margin-top: var(--space-2); text-align: center; color: var(--color-text-muted); font-size: .8rem; }
-    .demo strong { font-family: var(--font-mono); color: var(--color-primary); letter-spacing: .15em; }
-    form { display: grid; gap: var(--space-4); }
+    .summary {
+      display: grid;
+      gap: 2px;
+      margin-bottom: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-muted);
+      text-align: center;
+    }
+    .amount {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .otp-input {
+      width: 100%;
+      height: 60px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      letter-spacing: 0.5em;
+      padding-left: 0.5em;
+    }
+    .demo {
+      margin-top: var(--space-2);
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+    }
+    .demo strong {
+      font-family: var(--font-mono);
+      color: var(--color-primary);
+      letter-spacing: 0.15em;
+    }
+    form {
+      display: grid;
+      gap: var(--space-4);
+    }
   `,
   template: `
     @let t = transaction();
-    <app-modal title="Confirm it’s you" [subtitle]="'Enter the ' + rules.length + '-digit code we emailed to the account holder.'"
-      [width]="460" [dismissible]="!verifying()" (closed)="closed.emit()">
+    <app-modal
+      title="Confirm it’s you"
+      [subtitle]="'Enter the ' + rules.length + '-digit code we emailed to the account holder.'"
+      [width]="460"
+      [dismissible]="!verifying()"
+      (closed)="closed.emit()"
+    >
       <div class="summary">
         <span class="muted text-sm">Transfer flagged by the fraud check</span>
         <span class="amount">{{ t.amount | money }}</span>
@@ -48,18 +93,36 @@ import { Spinner } from '../spinner/spinner';
         }
         <div>
           <label class="sr-only" for="otp">One-time code</label>
-          <input id="otp" class="input otp-input" formControlName="otp" inputmode="numeric" autocomplete="one-time-code"
-            [maxlength]="rules.length" placeholder="••••••" autofocus />
+          <input
+            id="otp"
+            class="input otp-input"
+            formControlName="otp"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            [maxlength]="rules.length"
+            placeholder="••••••"
+            autofocus
+          />
           @if (demoCode()) {
-            <p class="demo">Demo inbox code: <strong>{{ demoCode() }}</strong></p>
+            <p class="demo">
+              Demo inbox code: <strong>{{ demoCode() }}</strong>
+            </p>
           }
         </div>
         <p class="muted text-xs">
-          The code expires {{ rules.expiresInMinutes }} minutes after it was sent. After {{ rules.maxAttempts }} wrong
-          codes the transfer is cancelled, the money refunded, and the account blocked.
+          The code expires {{ rules.expiresInMinutes }} minutes after it was sent. After
+          {{ rules.maxAttempts }} wrong codes the transfer is cancelled, the money refunded, and the
+          account blocked.
         </p>
         <div class="form-actions">
-          <button type="button" class="btn btn-secondary" [disabled]="verifying()" (click)="closed.emit()">Later</button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            [disabled]="verifying()"
+            (click)="closed.emit()"
+          >
+            Later
+          </button>
           <button type="submit" class="btn btn-primary" [disabled]="verifying() || form.invalid">
             @if (verifying()) {
               <app-spinner [size]="14" />
@@ -91,7 +154,10 @@ export class OtpDialog {
   /** Mock mode only: the code from the demo inbox, so the flow can be tried end to end. */
   protected readonly demoCode = computed(() => {
     if (!environment.useMockBackend) return null;
-    const mail = this.injector.get(MockDatabase).mailbox().find((m) => m.transactionId === this.transaction().id);
+    const mail = this.injector
+      .get(MockDatabase)
+      .mailbox()
+      .find((m) => m.transactionId === this.transaction().id);
     return mail?.otp ?? null;
   });
 

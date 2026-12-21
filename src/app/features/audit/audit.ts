@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, numberAttribute, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  numberAttribute,
+  signal,
+} from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -32,17 +41,51 @@ const PAGE_SIZES = [25, 50, 100, 200];
   selector: 'app-audit',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ReactiveFormsModule, Alert, AuditEventDialog, AuditTable, EmptyState, Icon, PageHeader, Pagination, Panel,
-    Spinner, EnumLabelPipe,
+    ReactiveFormsModule,
+    Alert,
+    AuditEventDialog,
+    AuditTable,
+    EmptyState,
+    Icon,
+    PageHeader,
+    Pagination,
+    Panel,
+    Spinner,
+    EnumLabelPipe,
   ],
   templateUrl: './audit.html',
   styles: `
-    .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: var(--space-3); align-items: end;
-      padding: 0 var(--space-6) var(--space-4); }
-    label { display: grid; gap: 4px; font-size: .78rem; font-weight: 600; color: var(--color-text-muted); }
-    .buttons { display: flex; gap: var(--space-2); }
-    @media (max-width: 1000px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .buttons { grid-column: 1 / -1; } }
-    @media (max-width: 560px) { .filters { grid-template-columns: 1fr; } }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: var(--space-3);
+      align-items: end;
+      padding: 0 var(--space-6) var(--space-4);
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+    .buttons {
+      display: flex;
+      gap: var(--space-2);
+    }
+    @media (max-width: 1000px) {
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .buttons {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 560px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
   `,
 })
 export class Audit {
@@ -123,7 +166,10 @@ export class Audit {
   private navigate(query: AuditSearchQuery): void {
     // empty values and defaults stay out of the URL
     const queryParams = Object.fromEntries(
-      Object.entries(query).map(([key, value]) => [key, value === '' || (key === 'page' && value === 0) ? null : value]),
+      Object.entries(query).map(([key, value]) => [
+        key,
+        value === '' || (key === 'page' && value === 0) ? null : value,
+      ]),
     );
     void this.router.navigate([], { queryParams });
   }

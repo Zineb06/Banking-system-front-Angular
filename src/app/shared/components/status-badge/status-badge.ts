@@ -8,14 +8,43 @@ import { statusTone } from '@shared/utils/status-tone';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'tone()' },
   styles: `
-    :host { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--radius-full);
-      font-size: .74rem; font-weight: 650; white-space: nowrap; }
-    :host::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    :host(.success) { color: var(--color-success); background: var(--color-success-soft); }
-    :host(.warning) { color: var(--color-warning); background: var(--color-warning-soft); }
-    :host(.danger) { color: var(--color-danger); background: var(--color-danger-soft); }
-    :host(.info) { color: var(--color-info); background: var(--color-info-soft); }
-    :host(.neutral) { color: var(--color-neutral); background: var(--color-neutral-soft); }
+    :host {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    :host::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    :host(.success) {
+      color: var(--color-success);
+      background: var(--color-success-soft);
+    }
+    :host(.warning) {
+      color: var(--color-warning);
+      background: var(--color-warning-soft);
+    }
+    :host(.danger) {
+      color: var(--color-danger);
+      background: var(--color-danger-soft);
+    }
+    :host(.info) {
+      color: var(--color-info);
+      background: var(--color-info-soft);
+    }
+    :host(.neutral) {
+      color: var(--color-neutral);
+      background: var(--color-neutral-soft);
+    }
   `,
   template: `{{ label() }}`,
 })

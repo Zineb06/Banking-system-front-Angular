@@ -11,9 +11,18 @@ import { StatusBadge } from '../status-badge/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, EnumLabelPipe, ShortIdPipe, StatusBadge],
   styles: `
-    .service { color: var(--color-text-muted); font-size: .76rem; }
-    .actor-system { color: var(--color-info); }
-    @media (max-width: 760px) { .hide-sm { display: none; } }
+    .service {
+      color: var(--color-text-muted);
+      font-size: 0.76rem;
+    }
+    .actor-system {
+      color: var(--color-info);
+    }
+    @media (max-width: 760px) {
+      .hide-sm {
+        display: none;
+      }
+    }
   `,
   template: `
     <div class="table-wrapper">
@@ -31,8 +40,17 @@ import { StatusBadge } from '../status-badge/status-badge';
         </thead>
         <tbody>
           @for (event of events(); track event.eventId) {
-            <tr class="row-link" tabindex="0" (click)="selected.emit(event)" (keydown.enter)="selected.emit(event)">
-              <td class="muted text-sm">{{ event.occurredAt | date: 'MMM d' }}<br />{{ event.occurredAt | date: 'HH:mm:ss' }}</td>
+            <tr
+              class="row-link"
+              tabindex="0"
+              (click)="selected.emit(event)"
+              (keydown.enter)="selected.emit(event)"
+            >
+              <td class="muted text-sm">
+                {{ event.occurredAt | date: 'MMM d' }}<br />{{
+                  event.occurredAt | date: 'HH:mm:ss'
+                }}
+              </td>
               <td>
                 <p class="strong text-sm">{{ event.action | enumLabel }}</p>
                 <p class="service">{{ event.service }}</p>

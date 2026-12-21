@@ -4,14 +4,23 @@
   </button>
 
   @if (error(); as error) {
-    <app-alert tone="danger" [title]="error.isForbidden ? 'Not your transfer' : 'Transfer not available'">
-      {{ error.isForbidden ? 'Only the customer who sent a transfer, or an administrator, can view it.' : error.message }}
+    <app-alert
+      tone="danger"
+      [title]="error.isForbidden ? 'Not your transfer' : 'Transfer not available'"
+    >
+      {{
+        error.isForbidden
+          ? 'Only the customer who sent a transfer, or an administrator, can view it.'
+          : error.message
+      }}
     </app-alert>
   } @else if (transaction.isLoading() && !transaction.hasValue()) {
     <app-spinner label="Loading transfer…" />
   } @else if (transaction.value(); as t) {
-    <app-page-header [eyebrow]="(t.type | enumLabel) + ' · ' + (t.createdAt | date: 'MMM d, y, HH:mm')"
-      [title]="t.description || 'Transfer'">
+    <app-page-header
+      [eyebrow]="(t.type | enumLabel) + ' · ' + (t.createdAt | date: 'MMM d, y, HH:mm')"
+      [title]="t.description || 'Transfer'"
+    >
       @if (canVerify()) {
         <button actions type="button" class="btn btn-primary" (click)="otpOpen.set(true)">
           <app-icon name="lock" [size]="16" /> Enter one-time code
@@ -21,8 +30,8 @@
 
     @if (t.status === 'PENDING_VERIFICATION') {
       <app-alert tone="warning" title="Waiting for verification">
-        The fraud check flagged this transfer. It completes once the code emailed to the account holder is entered,
-        and is cancelled and refunded if the code expires (5 minutes).
+        The fraud check flagged this transfer. It completes once the code emailed to the account
+        holder is entered, and is cancelled and refunded if the code expires (5 minutes).
       </app-alert>
     }
     @if (t.status === 'FLAGGED' && t.failureReason) {
@@ -40,7 +49,9 @@
             <dt>From</dt>
             <dd class="mono">
               @if (myAccounts.isMine(t.senderAccountNumber) || auth.isAdmin()) {
-                <a [routerLink]="['/accounts', t.senderAccountNumber]">{{ t.senderAccountNumber | accountNumber }}</a>
+                <a [routerLink]="['/accounts', t.senderAccountNumber]">{{
+                  t.senderAccountNumber | accountNumber
+                }}</a>
               } @else {
                 {{ t.senderAccountNumber | accountNumber }}
               }
@@ -48,7 +59,9 @@
             <dt>To</dt>
             <dd class="mono">
               @if (myAccounts.isMine(t.receiverAccountNumber) || auth.isAdmin()) {
-                <a [routerLink]="['/accounts', t.receiverAccountNumber]">{{ t.receiverAccountNumber | accountNumber }}</a>
+                <a [routerLink]="['/accounts', t.receiverAccountNumber]">{{
+                  t.receiverAccountNumber | accountNumber
+                }}</a>
               } @else {
                 {{ t.receiverAccountNumber | accountNumber }}
               }
@@ -58,9 +71,14 @@
             <dt>Last update</dt>
             <dd>{{ t.completedAt ? (t.completedAt | date: 'MMM d, y, HH:mm:ss') : '—' }}</dd>
             <dt>Reference</dt>
-            <dd class="mono text-sm">{{ t.referenceNumber }} <app-copy-button [value]="t.referenceNumber" label="reference" /></dd>
+            <dd class="mono text-sm">
+              {{ t.referenceNumber }}
+              <app-copy-button [value]="t.referenceNumber" label="reference" />
+            </dd>
             <dt>Transaction id</dt>
-            <dd class="mono text-sm">{{ t.id }} <app-copy-button [value]="t.id" label="transaction id" /></dd>
+            <dd class="mono text-sm">
+              {{ t.id }} <app-copy-button [value]="t.id" label="transaction id" />
+            </dd>
           </dl>
         </div>
       </app-panel>
@@ -71,7 +89,11 @@
     </div>
 
     @if (otpOpen()) {
-      <app-otp-dialog [transaction]="t" (verified)="onVerified($event)" (closed)="otpOpen.set(false)" />
+      <app-otp-dialog
+        [transaction]="t"
+        (verified)="onVerified($event)"
+        (closed)="otpOpen.set(false)"
+      />
     }
   }
 </div>

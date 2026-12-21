@@ -32,31 +32,62 @@ interface AccountActivity {
   selector: 'app-account-lookup',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe, RouterLink, Alert, EmptyState, Icon, PageHeader, Panel, Spinner, StatusBadge, AccountNumberPipe,
-    EnumLabelPipe, LookupForm,
+    DatePipe,
+    RouterLink,
+    Alert,
+    EmptyState,
+    Icon,
+    PageHeader,
+    Panel,
+    Spinner,
+    StatusBadge,
+    AccountNumberPipe,
+    EnumLabelPipe,
+    LookupForm,
   ],
   template: `
     <div class="page">
-      <app-page-header eyebrow="Administration" title="Account lookup"
-        description="Open any account to see its balance, owner and transfers, or to block it." />
+      <app-page-header
+        eyebrow="Administration"
+        title="Account lookup"
+        description="Open any account to see its balance, owner and transfers, or to block it."
+      />
 
       <app-panel title="Open by identifier" subtitle="Account number (12 digits) or transaction id">
         <app-lookup-form />
       </app-panel>
 
-      <app-panel title="Account activity" subtitle="Accounts recently opened or blocked, from the audit trail" [flush]="true">
-        <button panel-actions type="button" class="btn btn-ghost btn-sm" [disabled]="activity.isLoading()" (click)="activity.reload()">
+      <app-panel
+        title="Account activity"
+        subtitle="Accounts recently opened or blocked, from the audit trail"
+        [flush]="true"
+      >
+        <button
+          panel-actions
+          type="button"
+          class="btn btn-ghost btn-sm"
+          [disabled]="activity.isLoading()"
+          (click)="activity.reload()"
+        >
           <app-icon name="refresh" [size]="14" /> Refresh
         </button>
         @if (error(); as error) {
-          <div style="padding: 0 var(--space-6) var(--space-6)"><app-alert tone="danger">{{ error.message }}</app-alert></div>
+          <div style="padding: 0 var(--space-6) var(--space-6)">
+            <app-alert tone="danger">{{ error.message }}</app-alert>
+          </div>
         } @else if (activity.isLoading() && !rows().length) {
           <app-spinner label="Loading activity…" />
         } @else if (rows().length) {
           <div class="table-wrapper">
             <table class="table">
               <thead>
-                <tr><th>Account</th><th>Last event</th><th>Outcome</th><th>When</th><th></th></tr>
+                <tr>
+                  <th>Account</th>
+                  <th>Last event</th>
+                  <th>Outcome</th>
+                  <th>When</th>
+                  <th></th>
+                </tr>
               </thead>
               <tbody>
                 @for (row of rows(); track row.accountNumber) {
@@ -66,7 +97,11 @@ interface AccountActivity {
                     <td><app-status-badge [status]="row.lastOutcome" /></td>
                     <td class="muted text-sm">{{ row.lastAt | date: 'MMM d, y, HH:mm' }}</td>
                     <td class="num">
-                      <a class="btn btn-secondary btn-sm" [routerLink]="['/accounts', row.accountNumber]">Open</a>
+                      <a
+                        class="btn btn-secondary btn-sm"
+                        [routerLink]="['/accounts', row.accountNumber]"
+                        >Open</a
+                      >
                     </td>
                   </tr>
                 }
@@ -74,7 +109,11 @@ interface AccountActivity {
             </table>
           </div>
         } @else {
-          <app-empty-state icon="wallet" title="No account activity" message="Opened and blocked accounts appear here." />
+          <app-empty-state
+            icon="wallet"
+            title="No account activity"
+            message="Opened and blocked accounts appear here."
+          />
         }
       </app-panel>
     </div>

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 import { DatePipe, Location } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -26,16 +36,47 @@ import { MoneyPipe } from '@shared/pipes/money.pipe';
   selector: 'app-transaction-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe, RouterLink, Alert, CopyButton, Icon, OtpDialog, PageHeader, Panel, SagaTimeline, Spinner,
-    StatusBadge, AccountNumberPipe, EnumLabelPipe, MoneyPipe,
+    DatePipe,
+    RouterLink,
+    Alert,
+    CopyButton,
+    Icon,
+    OtpDialog,
+    PageHeader,
+    Panel,
+    SagaTimeline,
+    Spinner,
+    StatusBadge,
+    AccountNumberPipe,
+    EnumLabelPipe,
+    MoneyPipe,
   ],
   templateUrl: './transaction-detail.html',
   styles: `
-    .back { justify-self: start; margin-bottom: calc(var(--space-4) * -1); }
-    .layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--space-4); align-items: start; }
-    .hero { display: grid; gap: var(--space-2); }
-    .amount { font-size: 2.2rem; font-weight: 700; letter-spacing: -.03em; }
-    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .back {
+      justify-self: start;
+      margin-bottom: calc(var(--space-4) * -1);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+    .hero {
+      display: grid;
+      gap: var(--space-2);
+    }
+    .amount {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
   `,
 })
 export class TransactionDetail {

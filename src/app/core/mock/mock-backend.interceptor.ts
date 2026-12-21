@@ -44,38 +44,83 @@ interface Route {
 /** The routes of the four services behind the gateway. */
 const ROUTES: Route[] = [
   // account-service
-  { method: 'POST', pattern: /^\/accounts$/, roles: ['CUSTOMER'], status: 201,
-    handle: ({ db, request, caller }) => db.createAccount(request.body as CreateAccountRequest, caller) },
-  { method: 'GET', pattern: /^\/accounts\/mine$/,
-    handle: ({ db, caller }) => db.myAccounts(caller) },
-  { method: 'GET', pattern: /^\/accounts\/([^/]+)\/balance$/,
-    handle: ({ db, caller, params }) => db.readableAccount(params[0], caller).balance },
-  { method: 'PUT', pattern: /^\/accounts\/([^/]+)\/block$/, roles: ['ADMIN'], text: true,
+  {
+    method: 'POST',
+    pattern: /^\/accounts$/,
+    roles: ['CUSTOMER'],
+    status: 201,
+    handle: ({ db, request, caller }) =>
+      db.createAccount(request.body as CreateAccountRequest, caller),
+  },
+  {
+    method: 'GET',
+    pattern: /^\/accounts\/mine$/,
+    handle: ({ db, caller }) => db.myAccounts(caller),
+  },
+  {
+    method: 'GET',
+    pattern: /^\/accounts\/([^/]+)\/balance$/,
+    handle: ({ db, caller, params }) => db.readableAccount(params[0], caller).balance,
+  },
+  {
+    method: 'PUT',
+    pattern: /^\/accounts\/([^/]+)\/block$/,
+    roles: ['ADMIN'],
+    text: true,
     handle: ({ db, caller, params }) => {
       db.blockAccount(params[0], caller);
       return 'account blocked successfully';
-    } },
-  { method: 'GET', pattern: /^\/accounts\/([^/]+)$/,
-    handle: ({ db, caller, params }) => db.readableAccount(params[0], caller) },
+    },
+  },
+  {
+    method: 'GET',
+    pattern: /^\/accounts\/([^/]+)$/,
+    handle: ({ db, caller, params }) => db.readableAccount(params[0], caller),
+  },
 
   // transaction-service
-  { method: 'POST', pattern: /^\/transactions\/transfer$/, roles: ['CUSTOMER'], status: 201,
-    handle: ({ db, request, caller }) => db.transfer(request.body as TransferRequest, caller) },
-  { method: 'GET', pattern: /^\/transactions\/account\/([^/]+)$/,
-    handle: ({ db, caller, params }) => db.history(params[0], caller) },
-  { method: 'POST', pattern: /^\/transactions\/([^/]+)\/verify$/, roles: ['CUSTOMER'],
+  {
+    method: 'POST',
+    pattern: /^\/transactions\/transfer$/,
+    roles: ['CUSTOMER'],
+    status: 201,
+    handle: ({ db, request, caller }) => db.transfer(request.body as TransferRequest, caller),
+  },
+  {
+    method: 'GET',
+    pattern: /^\/transactions\/account\/([^/]+)$/,
+    handle: ({ db, caller, params }) => db.history(params[0], caller),
+  },
+  {
+    method: 'POST',
+    pattern: /^\/transactions\/([^/]+)\/verify$/,
+    roles: ['CUSTOMER'],
     handle: ({ db, request, caller, params }) =>
-      db.verifyOtp(params[0], request.params.get('otp') ?? '', caller) },
-  { method: 'GET', pattern: /^\/transactions\/([^/]+)$/,
-    handle: ({ db, caller, params }) => db.transaction(params[0], caller) },
+      db.verifyOtp(params[0], request.params.get('otp') ?? '', caller),
+  },
+  {
+    method: 'GET',
+    pattern: /^\/transactions\/([^/]+)$/,
+    handle: ({ db, caller, params }) => db.transaction(params[0], caller),
+  },
 
   // payment-service
-  { method: 'POST', pattern: /^\/payments\/create-order$/, roles: ['CUSTOMER'], status: 201,
-    handle: ({ db, request, caller }) => db.createPaymentOrder(request.body as CreatePaymentRequest, caller) },
+  {
+    method: 'POST',
+    pattern: /^\/payments\/create-order$/,
+    roles: ['CUSTOMER'],
+    status: 201,
+    handle: ({ db, request, caller }) =>
+      db.createPaymentOrder(request.body as CreatePaymentRequest, caller),
+  },
 
   // audit-service
-  { method: 'GET', pattern: /^\/audit\/events$/, roles: ['ADMIN'],
-    handle: ({ db, request }) => db.searchAudit(auditQuery(request)) },
+  {
+    method: 'GET',
+    pattern: /^\/audit\/events$/,
+    roles: ['ADMIN'],
+    handle: ({ db, request }) => db.searchAudit(auditQuery(request)),
+  },
 ];
 
 /** Network-like latency, so loading states are visible. */
@@ -112,7 +157,13 @@ function handle(request: HttpRequest<unknown>, db: MockDatabase): Observable<Htt
     }
     try {
       const body = route.handle({ request, caller, params: match.slice(1), db });
-      return of(new HttpResponse({ status: route.status ?? 200, body: structuredClone(body), url: request.url }));
+      return of(
+        new HttpResponse({
+          status: route.status ?? 200,
+          body: structuredClone(body),
+          url: request.url,
+        }),
+      );
     } catch (error) {
       if (error instanceof MockHttpError) return fail(request, error);
       throw error;

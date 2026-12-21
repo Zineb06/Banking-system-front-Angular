@@ -34,10 +34,8 @@ export class AccountApi {
 
   /** ADMIN. Answers with a plain-text confirmation. */
   block(accountNumber: string): Observable<string> {
-    return this.http.put(
-      apiUrl(`/accounts/${encodeURIComponent(accountNumber)}/block`),
-      null,
-      { responseType: 'text' },
-    );
+    return this.http.put(apiUrl(`/accounts/${encodeURIComponent(accountNumber)}/block`), null, {
+      responseType: 'text',
+    });
   }
 }

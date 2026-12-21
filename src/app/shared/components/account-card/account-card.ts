@@ -12,17 +12,51 @@ import { StatusBadge } from '../status-badge/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, AccountNumberPipe, EnumLabelPipe, MoneyPipe, StatusBadge],
   styles: `
-    a { display: grid; gap: var(--space-4); padding: var(--space-5); color: inherit; text-decoration: none;
-      transition: box-shadow .15s, transform .15s, border-color .15s; }
-    a:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); border-color: var(--color-border-strong); }
-    .type { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
-    .number { margin-top: 2px; font-family: var(--font-mono); letter-spacing: .06em; }
-    .balance { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-    .blocked { opacity: .75; }
+    a {
+      display: grid;
+      gap: var(--space-4);
+      padding: var(--space-5);
+      color: inherit;
+      text-decoration: none;
+      transition:
+        box-shadow 0.15s,
+        transform 0.15s,
+        border-color 0.15s;
+    }
+    a:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+      border-color: var(--color-border-strong);
+    }
+    .type {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+    .number {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+    }
+    .balance {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .blocked {
+      opacity: 0.75;
+    }
   `,
   template: `
     @let a = account();
-    <a class="card" [class.blocked]="a.status !== 'ACTIVE'" [routerLink]="['/accounts', a.accountNumber]">
+    <a
+      class="card"
+      [class.blocked]="a.status !== 'ACTIVE'"
+      [routerLink]="['/accounts', a.accountNumber]"
+    >
       <div class="row-between">
         <div>
           <p class="type">{{ a.accountType | enumLabel }}</p>

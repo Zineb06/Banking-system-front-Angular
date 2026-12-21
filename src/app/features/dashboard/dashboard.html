@@ -1,46 +1,71 @@
 <div class="page">
-  <app-page-header eyebrow="Overview" [title]="greeting()"
-    description="Your balances, transfers that need you, and what happened recently.">
-    <a actions routerLink="/transfers" class="btn btn-primary"><app-icon name="send" [size]="16" /> Send money</a>
+  <app-page-header
+    eyebrow="Overview"
+    [title]="greeting()"
+    description="Your balances, transfers that need you, and what happened recently."
+  >
+    <a actions routerLink="/transfers" class="btn btn-primary"
+      ><app-icon name="send" [size]="16" /> Send money</a
+    >
   </app-page-header>
 
   @if (accounts.error(); as error) {
     <app-alert tone="danger" title="Accounts could not be loaded">
       {{ error.message }}
-      <button type="button" class="btn btn-secondary btn-sm" (click)="accounts.reload()">Try again</button>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="accounts.reload()">
+        Try again
+      </button>
     </app-alert>
   }
 
   @for (pending of transactions.awaitingVerification(); track pending.id) {
     <app-alert tone="warning" title="A transfer is waiting for your one-time code">
-      {{ pending.amount | money }} to {{ pending.receiverAccountNumber }} was flagged by the fraud check.
-      Enter the code we emailed you within 5 minutes, or it will be cancelled and refunded.
+      {{ pending.amount | money }} to {{ pending.receiverAccountNumber }} was flagged by the fraud
+      check. Enter the code we emailed you within 5 minutes, or it will be cancelled and refunded.
       <div style="margin-top: 8px">
-        <a class="btn btn-primary btn-sm" [routerLink]="['/transactions', pending.id]">Verify transfer</a>
+        <a class="btn btn-primary btn-sm" [routerLink]="['/transactions', pending.id]"
+          >Verify transfer</a
+        >
       </div>
     </app-alert>
   }
 
   @if (blockedCount()) {
     <app-alert tone="danger" title="An account is blocked">
-      Blocked accounts cannot send money. This happens after repeated failed verifications or a fraud
-      alert. Please contact the bank.
+      Blocked accounts cannot send money. This happens after repeated failed verifications or a
+      fraud alert. Please contact the bank.
     </app-alert>
   }
 
   <section class="grid-4">
     <app-stat-card label="Total balance" [value]="totalBalance()" icon="wallet" />
-    <app-stat-card label="Accounts" [value]="accounts.accounts().length" icon="bank" tone="info"
-      [hint]="accounts.activeAccounts().length + ' active'" />
-    <app-stat-card label="Sent this month" [value]="sentThisMonth()" icon="arrow-up-right" tone="neutral"
-      hint="Completed transfers" />
-    <app-stat-card label="Fraud alerts" [value]="transactions.flagged().length + transactions.awaitingVerification().length"
-      icon="shield" [tone]="transactions.awaitingVerification().length ? 'warning' : 'success'"
-      [hint]="transactions.awaitingVerification().length + ' awaiting your code'" />
+    <app-stat-card
+      label="Accounts"
+      [value]="accounts.accounts().length"
+      icon="bank"
+      tone="info"
+      [hint]="accounts.activeAccounts().length + ' active'"
+    />
+    <app-stat-card
+      label="Sent this month"
+      [value]="sentThisMonth()"
+      icon="arrow-up-right"
+      tone="neutral"
+      hint="Completed transfers"
+    />
+    <app-stat-card
+      label="Fraud alerts"
+      [value]="transactions.flagged().length + transactions.awaitingVerification().length"
+      icon="shield"
+      [tone]="transactions.awaitingVerification().length ? 'warning' : 'success'"
+      [hint]="transactions.awaitingVerification().length + ' awaiting your code'"
+    />
   </section>
 
   <app-panel title="Your accounts">
-    <a panel-actions routerLink="/accounts" class="btn btn-ghost btn-sm">All accounts <app-icon name="arrow-right" [size]="14" /></a>
+    <a panel-actions routerLink="/accounts" class="btn btn-ghost btn-sm"
+      >All accounts <app-icon name="arrow-right" [size]="14"
+    /></a>
     @if (accounts.isLoading() && !accounts.hasLoaded()) {
       <app-spinner label="Loading accounts…" />
     } @else if (accounts.accounts().length) {
@@ -50,20 +75,32 @@
         }
       </div>
     } @else {
-      <app-empty-state icon="wallet" title="No account yet" message="Open your first account to start banking.">
-        <a routerLink="/accounts" [queryParams]="{ open: true }" class="btn btn-primary">Open an account</a>
+      <app-empty-state
+        icon="wallet"
+        title="No account yet"
+        message="Open your first account to start banking."
+      >
+        <a routerLink="/accounts" [queryParams]="{ open: true }" class="btn btn-primary"
+          >Open an account</a
+        >
       </app-empty-state>
     }
   </app-panel>
 
   <app-panel title="Recent transfers" [flush]="true">
-    <a panel-actions routerLink="/transactions" class="btn btn-ghost btn-sm">All transactions <app-icon name="arrow-right" [size]="14" /></a>
+    <a panel-actions routerLink="/transactions" class="btn btn-ghost btn-sm"
+      >All transactions <app-icon name="arrow-right" [size]="14"
+    /></a>
     @if (transactions.isLoading() && !recent().length) {
       <app-spinner label="Loading transfers…" />
     } @else if (recent().length) {
       <app-transaction-table [transactions]="recent()" />
     } @else {
-      <app-empty-state icon="send" title="No transfers yet" message="Transfers you send will appear here." />
+      <app-empty-state
+        icon="send"
+        title="No transfers yet"
+        message="Transfers you send will appear here."
+      />
     }
   </app-panel>
 </div>

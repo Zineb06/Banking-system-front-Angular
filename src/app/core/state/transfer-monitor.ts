@@ -38,14 +38,23 @@ export class TransferMonitor {
     switch (transaction.status) {
       case 'COMPLETED':
         this.accounts.reload();
-        this.toasts.success('Transfer completed', `The money reached ${transaction.receiverAccountNumber}.`);
+        this.toasts.success(
+          'Transfer completed',
+          `The money reached ${transaction.receiverAccountNumber}.`,
+        );
         break;
       case 'PENDING_VERIFICATION':
-        this.toasts.warning('Verification needed', 'The fraud check flagged this transfer. Enter the code we emailed you.');
+        this.toasts.warning(
+          'Verification needed',
+          'The fraud check flagged this transfer. Enter the code we emailed you.',
+        );
         break;
       case 'FLAGGED':
         this.accounts.reload();
-        this.toasts.error('Transfer cancelled', 'Verification failed. The amount was refunded to your account.');
+        this.toasts.error(
+          'Transfer cancelled',
+          'Verification failed. The amount was refunded to your account.',
+        );
         break;
       case 'FAILED':
         this.accounts.reload();

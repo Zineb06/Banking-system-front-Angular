@@ -8,8 +8,10 @@ const MESSAGES: Record<string, MessageFactory> = {
   email: () => 'Enter a valid email address.',
   min: (e) => `Must be at least ${(e as { min: number }).min}.`,
   max: (e) => `Must be at most ${(e as { max: number }).max}.`,
-  minlength: (e) => `Must be at least ${(e as { requiredLength: number }).requiredLength} characters.`,
-  maxlength: (e) => `Must be at most ${(e as { requiredLength: number }).requiredLength} characters.`,
+  minlength: (e) =>
+    `Must be at least ${(e as { requiredLength: number }).requiredLength} characters.`,
+  maxlength: (e) =>
+    `Must be at most ${(e as { requiredLength: number }).requiredLength} characters.`,
   pattern: () => 'The format is not valid.',
   money: () => 'Use at most two decimals.',
   sameAs: () => 'Must be different from the sending account.',

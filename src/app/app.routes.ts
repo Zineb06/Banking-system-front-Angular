@@ -19,7 +19,8 @@ export const routes: Routes = [
   {
     path: 'auth/callback',
     title: 'Signing in',
-    loadComponent: () => import('@features/auth/callback/auth-callback').then((m) => m.AuthCallback),
+    loadComponent: () =>
+      import('@features/auth/callback/auth-callback').then((m) => m.AuthCallback),
   },
   {
     path: '',
@@ -51,7 +52,8 @@ export const routes: Routes = [
           {
             path: 'transactions',
             title: 'Transactions',
-            loadComponent: () => import('@features/transactions/transactions').then((m) => m.Transactions),
+            loadComponent: () =>
+              import('@features/transactions/transactions').then((m) => m.Transactions),
           },
           {
             path: 'payments',
@@ -74,7 +76,9 @@ export const routes: Routes = [
         title: 'Transfer',
         canActivate: [roleGuard('CUSTOMER', 'ADMIN')],
         loadComponent: () =>
-          import('@features/transactions/transaction-detail/transaction-detail').then((m) => m.TransactionDetail),
+          import('@features/transactions/transaction-detail/transaction-detail').then(
+            (m) => m.TransactionDetail,
+          ),
       },
 
       // admin
@@ -85,7 +89,8 @@ export const routes: Routes = [
           {
             path: '',
             title: 'Administration',
-            loadComponent: () => import('@features/admin/overview/admin-overview').then((m) => m.AdminOverview),
+            loadComponent: () =>
+              import('@features/admin/overview/admin-overview').then((m) => m.AdminOverview),
           },
           {
             path: 'accounts',

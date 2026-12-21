@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, Injector, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injector,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -16,7 +23,15 @@ import { navigationFor } from '../navigation';
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, ConfirmDialog, EnumLabelPipe, DemoInbox],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    Icon,
+    ConfirmDialog,
+    EnumLabelPipe,
+    DemoInbox,
+  ],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
@@ -41,7 +56,10 @@ export class Shell {
   constructor() {
     // close the mobile menu after navigating
     this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd), takeUntilDestroyed())
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
       .subscribe(() => this.menuOpen.set(false));
   }
 

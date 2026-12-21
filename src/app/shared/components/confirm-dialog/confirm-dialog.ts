@@ -12,11 +12,22 @@ import { Spinner } from '../spinner/spinner';
       <p class="muted">{{ message() }}</p>
       <ng-content />
       <ng-container modal-footer>
-        <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="cancelled.emit()">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="busy()"
+          (click)="cancelled.emit()"
+        >
           {{ cancelLabel() }}
         </button>
-        <button type="button" class="btn" [class.btn-danger]="danger()" [class.btn-primary]="!danger()"
-          [disabled]="busy()" (click)="confirmed.emit()">
+        <button
+          type="button"
+          class="btn"
+          [class.btn-danger]="danger()"
+          [class.btn-primary]="!danger()"
+          [disabled]="busy()"
+          (click)="confirmed.emit()"
+        >
           @if (busy()) {
             <app-spinner [size]="14" />
           }

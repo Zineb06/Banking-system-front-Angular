@@ -1,23 +1,36 @@
 <div class="page">
-  <app-page-header eyebrow="Transfers" title="Send money"
-    description="Transfers leave your account at once and are screened by the fraud check before they reach the receiver." />
+  <app-page-header
+    eyebrow="Transfers"
+    title="Send money"
+    description="Transfers leave your account at once and are screened by the fraud check before they reach the receiver."
+  />
 
   <div class="layout">
     <app-panel title="New transfer">
       @if (accounts.isLoading() && !accounts.hasLoaded()) {
         <app-spinner label="Loading your accounts…" />
       } @else if (!accounts.activeAccounts().length) {
-        <app-empty-state icon="wallet" title="No account can send money"
-          message="You need an active account to make a transfer.">
-          <a routerLink="/accounts" [queryParams]="{ open: true }" class="btn btn-primary">Open an account</a>
+        <app-empty-state
+          icon="wallet"
+          title="No account can send money"
+          message="You need an active account to make a transfer."
+        >
+          <a routerLink="/accounts" [queryParams]="{ open: true }" class="btn btn-primary"
+            >Open an account</a
+          >
         </app-empty-state>
       } @else {
         <div class="stack">
           @if (error()) {
             <app-alert tone="danger" title="The transfer was not sent">{{ error() }}</app-alert>
           }
-          <app-transfer-form [accounts]="accounts.activeAccounts()" [ownAccounts]="accounts.accounts()"
-            [initialSender]="from()" [busy]="sending()" (submitted)="send($event)" />
+          <app-transfer-form
+            [accounts]="accounts.activeAccounts()"
+            [ownAccounts]="accounts.accounts()"
+            [initialSender]="from()"
+            [busy]="sending()"
+            (submitted)="send($event)"
+          />
         </div>
       }
     </app-panel>
@@ -32,13 +45,19 @@
                 <p class="amount">{{ t.amount | money }}</p>
                 <p class="muted text-sm mono">to {{ t.receiverAccountNumber | accountNumber }}</p>
               </div>
-              <a class="btn btn-ghost btn-sm" [routerLink]="['/transactions', t.id]">Details <app-icon name="arrow-right" [size]="14" /></a>
+              <a class="btn btn-ghost btn-sm" [routerLink]="['/transactions', t.id]"
+                >Details <app-icon name="arrow-right" [size]="14"
+              /></a>
             </div>
             <app-saga-timeline [transaction]="t" />
             @if (t.status === 'PENDING_VERIFICATION') {
-              <button type="button" class="btn btn-primary btn-block" (click)="otpOpen.set(true)">Enter one-time code</button>
+              <button type="button" class="btn btn-primary btn-block" (click)="otpOpen.set(true)">
+                Enter one-time code
+              </button>
             } @else if (t.status !== 'PROCESSING' && t.status !== 'PENDING') {
-              <button type="button" class="btn btn-secondary btn-block" (click)="dismiss()">New transfer</button>
+              <button type="button" class="btn btn-secondary btn-block" (click)="dismiss()">
+                New transfer
+              </button>
             }
           </div>
         </app-panel>
@@ -48,20 +67,30 @@
         <ul class="rules">
           <li>
             <app-icon name="activity" />
-            <div><strong>Velocity</strong><p>More than 5 transfers from one account within a minute.</p></div>
+            <div>
+              <strong>Velocity</strong>
+              <p>More than 5 transfers from one account within a minute.</p>
+            </div>
           </li>
           <li>
             <app-icon name="arrow-up-right" />
-            <div><strong>Unusual amount</strong><p>Far above what the account usually sends (5× its running average).</p></div>
+            <div>
+              <strong>Unusual amount</strong>
+              <p>Far above what the account usually sends (5× its running average).</p>
+            </div>
           </li>
           <li>
             <app-icon name="wallet" />
-            <div><strong>Share of balance</strong><p>More than 90% of the balance the account had before the transfer.</p></div>
+            <div>
+              <strong>Share of balance</strong>
+              <p>More than 90% of the balance the account had before the transfer.</p>
+            </div>
           </li>
         </ul>
         <p class="muted text-sm footnote">
-          A flagged transfer waits for a 6-digit code sent by email. A right code completes it; an expired code or
-          3 wrong ones cancel it and refund the money, and 3 wrong ones also block the account.
+          A flagged transfer waits for a 6-digit code sent by email. A right code completes it; an
+          expired code or 3 wrong ones cancel it and refund the money, and 3 wrong ones also block
+          the account.
         </p>
       </app-panel>
     </div>

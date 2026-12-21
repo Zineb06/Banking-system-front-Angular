@@ -1,35 +1,75 @@
 <div class="page">
-  <app-page-header eyebrow="Payments" title="Add money by card"
-    description="Top up one of your accounts with a card payment through Razorpay. Amounts are in euros." />
+  <app-page-header
+    eyebrow="Payments"
+    title="Add money by card"
+    description="Top up one of your accounts with a card payment through Razorpay. Amounts are in euros."
+  />
 
   <div class="layout">
     <app-panel title="New payment">
       @if (accounts.isLoading() && !accounts.hasLoaded()) {
         <app-spinner label="Loading your accounts…" />
       } @else if (!accounts.accounts().length) {
-        <app-empty-state icon="wallet" title="No account to pay into" message="Open an account first.">
-          <a routerLink="/accounts" [queryParams]="{ open: true }" class="btn btn-primary">Open an account</a>
+        <app-empty-state
+          icon="wallet"
+          title="No account to pay into"
+          message="Open an account first."
+        >
+          <a routerLink="/accounts" [queryParams]="{ open: true }" class="btn btn-primary"
+            >Open an account</a
+          >
         </app-empty-state>
       } @else {
         <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
           @if (error()) {
-            <app-alert tone="danger" title="The payment order was not created">{{ error() }}</app-alert>
+            <app-alert tone="danger" title="The payment order was not created">{{
+              error()
+            }}</app-alert>
           }
-          <app-form-field label="Pay into" for="pay-account" [control]="form.controls.accountNumber">
+          <app-form-field
+            label="Pay into"
+            for="pay-account"
+            [control]="form.controls.accountNumber"
+          >
             <select id="pay-account" class="select" formControlName="accountNumber">
               @for (a of accounts.accounts(); track a.id) {
                 <option [value]="a.accountNumber">
-                  {{ a.accountType | enumLabel }} · {{ a.accountNumber | accountNumber: 'masked' }} · {{ a.balance | money }}
+                  {{ a.accountType | enumLabel }} ·
+                  {{ a.accountNumber | accountNumber: 'masked' }} · {{ a.balance | money }}
                 </option>
               }
             </select>
           </app-form-field>
-          <app-form-field label="Amount (EUR)" for="pay-amount" [control]="form.controls.amount"
-            [messages]="{ min: 'The minimum payment is €1.' }">
-            <input id="pay-amount" class="input" type="number" formControlName="amount" min="1" step="0.01" inputmode="decimal" placeholder="0.00" />
+          <app-form-field
+            label="Amount (EUR)"
+            for="pay-amount"
+            [control]="form.controls.amount"
+            [messages]="{ min: 'The minimum payment is €1.' }"
+          >
+            <input
+              id="pay-amount"
+              class="input"
+              type="number"
+              formControlName="amount"
+              min="1"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="0.00"
+            />
           </app-form-field>
-          <app-form-field label="Description" for="pay-description" [optional]="true" [control]="form.controls.description">
-            <input id="pay-description" class="input" formControlName="description" maxlength="255" placeholder="Monthly top-up" />
+          <app-form-field
+            label="Description"
+            for="pay-description"
+            [optional]="true"
+            [control]="form.controls.description"
+          >
+            <input
+              id="pay-description"
+              class="input"
+              formControlName="description"
+              maxlength="255"
+              placeholder="Monthly top-up"
+            />
           </app-form-field>
 
           <ol class="steps">
@@ -65,15 +105,23 @@
               @for (order of orders.orders(); track order.paymentId) {
                 <tr>
                   <td>
-                    <p class="mono text-sm">{{ order.razorpayOrderId }} <app-copy-button [value]="order.razorpayOrderId" label="order id" /></p>
-                    <p class="subtle text-xs">{{ order.createdAt | date: 'MMM d, y, HH:mm' }}{{ order.description ? ' · ' + order.description : '' }}</p>
+                    <p class="mono text-sm">
+                      {{ order.razorpayOrderId }}
+                      <app-copy-button [value]="order.razorpayOrderId" label="order id" />
+                    </p>
+                    <p class="subtle text-xs">
+                      {{ order.createdAt | date: 'MMM d, y, HH:mm'
+                      }}{{ order.description ? ' · ' + order.description : '' }}
+                    </p>
                   </td>
                   <td class="mono text-sm">{{ order.accountNumber | accountNumber: 'masked' }}</td>
                   <td><app-status-badge [status]="order.status" /></td>
                   <td class="num strong">{{ order.amount | money: order.currency }}</td>
                   <td class="num">
                     @if (order.status === 'CREATED') {
-                      <button type="button" class="btn btn-secondary btn-sm" (click)="pay(order)">Pay</button>
+                      <button type="button" class="btn btn-secondary btn-sm" (click)="pay(order)">
+                        Pay
+                      </button>
                     }
                   </td>
                 </tr>
@@ -82,10 +130,15 @@
           </table>
         </div>
       } @else {
-        <app-empty-state icon="card" title="No payment yet" message="Payments you start from this browser are listed here." />
+        <app-empty-state
+          icon="card"
+          title="No payment yet"
+          message="Payments you start from this browser are listed here."
+        />
       }
       <p panel-footer class="muted text-xs">
-        Payment status is confirmed to the bank by Razorpay's webhook. "Pending" means you paid and confirmation is on its way.
+        Payment status is confirmed to the bank by Razorpay's webhook. "Pending" means you paid and
+        confirmation is on its way.
       </p>
     </app-panel>
   </div>

@@ -64,13 +64,23 @@ export class MockDatabase {
       status: 'ACTIVE',
       balance: request.initialDeposit,
       dailyTransactionLimit:
-        request.accountType === 'SAVINGS' ? MOCK_RULES.savingsDailyLimit : MOCK_RULES.otherDailyLimit,
+        request.accountType === 'SAVINGS'
+          ? MOCK_RULES.savingsDailyLimit
+          : MOCK_RULES.otherDailyLimit,
       createdAt: localDateTime(),
     };
     this.state.accounts.push(account);
-    this.audit('account-service', caller.id, 'ACCOUNT_CREATED', 'ACCOUNT', account.accountNumber, 'SUCCESS', {
-      accountType: account.accountType,
-    });
+    this.audit(
+      'account-service',
+      caller.id,
+      'ACCOUNT_CREATED',
+      'ACCOUNT',
+      account.accountNumber,
+      'SUCCESS',
+      {
+        accountType: account.accountType,
+      },
+    );
     this.save();
     return account;
   }
@@ -99,7 +109,14 @@ export class MockDatabase {
   blockAccount(accountNumber: string, caller: MockCaller): void {
     const account = this.findAccount(accountNumber);
     account.status = 'BLOCKED';
-    this.audit('account-service', caller.id, 'ACCOUNT_BLOCKED', 'ACCOUNT', accountNumber, 'SUCCESS');
+    this.audit(
+      'account-service',
+      caller.id,
+      'ACCOUNT_BLOCKED',
+      'ACCOUNT',
+      accountNumber,
+      'SUCCESS',
+    );
     this.save();
   }
 
@@ -109,9 +126,17 @@ export class MockDatabase {
   transfer(request: TransferRequest, caller: MockCaller): Transaction {
     const sender = this.findAccount(request.senderAccountNumber);
     if (sender.ownerId !== caller.id) {
-      this.audit('transaction-service', caller.id, 'TRANSFER_INITIATED', 'ACCOUNT', sender.accountNumber, 'DENIED', {
-        reason: 'sender account is not owned by the caller',
-      });
+      this.audit(
+        'transaction-service',
+        caller.id,
+        'TRANSFER_INITIATED',
+        'ACCOUNT',
+        sender.accountNumber,
+        'DENIED',
+        {
+          reason: 'sender account is not owned by the caller',
+        },
+      );
       this.save();
       throw MockHttpError.forbidden('you can only transfer from your own account');
     }
@@ -140,11 +165,19 @@ export class MockDatabase {
       fraudCheckAt: Date.now() + MOCK_RULES.fraudCheckDelayMs,
     };
     this.state.transactions.push(transaction);
-    this.audit('transaction-service', caller.id, 'TRANSFER_INITIATED', 'TRANSACTION', transaction.id, 'SUCCESS', {
-      from: transaction.senderAccountNumber,
-      to: transaction.receiverAccountNumber,
-      amount: transaction.amount.toFixed(2),
-    });
+    this.audit(
+      'transaction-service',
+      caller.id,
+      'TRANSFER_INITIATED',
+      'TRANSACTION',
+      transaction.id,
+      'SUCCESS',
+      {
+        from: transaction.senderAccountNumber,
+        to: transaction.receiverAccountNumber,
+        amount: transaction.amount.toFixed(2),
+      },
+    );
     this.save();
     return toResponse(transaction);
   }
@@ -154,7 +187,14 @@ export class MockDatabase {
     this.advanceSagas();
     const transaction = this.findTransaction(transactionId);
     if (transaction.initiatedBy !== caller.id && !caller.roles.includes('ADMIN')) {
-      this.audit('transaction-service', caller.id, 'TRANSACTION_READ', 'TRANSACTION', transactionId, 'DENIED');
+      this.audit(
+        'transaction-service',
+        caller.id,
+        'TRANSACTION_READ',
+        'TRANSACTION',
+        transactionId,
+        'DENIED',
+      );
       this.save();
       throw MockHttpError.forbidden('not your transaction');
     }
@@ -167,7 +207,14 @@ export class MockDatabase {
     if (!caller.roles.includes('ADMIN')) {
       const account = this.findAccount(accountNumber);
       if (account.ownerId !== caller.id) {
-        this.audit('transaction-service', caller.id, 'TRANSACTION_HISTORY_READ', 'ACCOUNT', accountNumber, 'DENIED');
+        this.audit(
+          'transaction-service',
+          caller.id,
+          'TRANSACTION_HISTORY_READ',
+          'ACCOUNT',
+          accountNumber,
+          'DENIED',
+        );
         this.save();
         throw MockHttpError.forbidden('not your account');
       }
@@ -183,21 +230,38 @@ export class MockDatabase {
     this.advanceSagas();
     const transaction = this.findTransaction(transactionId);
     if (transaction.initiatedBy !== caller.id) {
-      this.audit('transaction-service', caller.id, 'OTP_VERIFICATION', 'TRANSACTION', transactionId, 'DENIED');
+      this.audit(
+        'transaction-service',
+        caller.id,
+        'OTP_VERIFICATION',
+        'TRANSACTION',
+        transactionId,
+        'DENIED',
+      );
       this.save();
       throw MockHttpError.forbidden('not your transaction');
     }
     if (transaction.status !== 'PENDING_VERIFICATION') {
-      throw MockHttpError.badRequest(`Transaction is not waiting for verification : ${transactionId}`);
+      throw MockHttpError.badRequest(
+        `Transaction is not waiting for verification : ${transactionId}`,
+      );
     }
 
     const stored = this.state.otps[transactionId];
     if (!stored || stored.expiresAt < Date.now()) {
       delete this.state.otps[transactionId];
       this.compensate(transaction, 'otp expired.. transaction cancelled.. amount refunded');
-      this.audit('transaction-service', caller.id, 'OTP_VERIFICATION', 'TRANSACTION', transactionId, 'FAILURE', {
-        reason: 'otp expired',
-      });
+      this.audit(
+        'transaction-service',
+        caller.id,
+        'OTP_VERIFICATION',
+        'TRANSACTION',
+        transactionId,
+        'FAILURE',
+        {
+          reason: 'otp expired',
+        },
+      );
       this.save();
       return toResponse(transaction);
     }
@@ -206,10 +270,18 @@ export class MockDatabase {
       stored.attempts += 1;
       if (stored.attempts < MOCK_RULES.maxOtpAttempts) {
         const attemptsLeft = MOCK_RULES.maxOtpAttempts - stored.attempts;
-        this.audit('transaction-service', caller.id, 'OTP_VERIFICATION', 'TRANSACTION', transactionId, 'FAILURE', {
-          reason: 'wrong otp',
-          attemptsLeft,
-        });
+        this.audit(
+          'transaction-service',
+          caller.id,
+          'OTP_VERIFICATION',
+          'TRANSACTION',
+          transactionId,
+          'FAILURE',
+          {
+            reason: 'wrong otp',
+            attemptsLeft,
+          },
+        );
         this.save();
         throw new MockHttpError(400, { error: 'wrong otp', attemptsLeft });
       }
@@ -217,16 +289,38 @@ export class MockDatabase {
       const reason = `wrong otp entered ${MOCK_RULES.maxOtpAttempts} times.. transaction cancelled and account blocked`;
       this.compensate(transaction, reason);
       this.findAccount(transaction.senderAccountNumber).status = 'BLOCKED';
-      this.audit('account-service', 'system:fraud-detection', 'ACCOUNT_BLOCKED', 'ACCOUNT', transaction.senderAccountNumber, 'SUCCESS');
-      this.audit('transaction-service', caller.id, 'OTP_VERIFICATION', 'TRANSACTION', transactionId, 'FAILURE', {
-        reason: 'too many wrong otps, account blocked',
-      });
+      this.audit(
+        'account-service',
+        'system:fraud-detection',
+        'ACCOUNT_BLOCKED',
+        'ACCOUNT',
+        transaction.senderAccountNumber,
+        'SUCCESS',
+      );
+      this.audit(
+        'transaction-service',
+        caller.id,
+        'OTP_VERIFICATION',
+        'TRANSACTION',
+        transactionId,
+        'FAILURE',
+        {
+          reason: 'too many wrong otps, account blocked',
+        },
+      );
       this.save();
       return toResponse(transaction);
     }
 
     delete this.state.otps[transactionId];
-    this.audit('transaction-service', caller.id, 'OTP_VERIFICATION', 'TRANSACTION', transactionId, 'SUCCESS');
+    this.audit(
+      'transaction-service',
+      caller.id,
+      'OTP_VERIFICATION',
+      'TRANSACTION',
+      transactionId,
+      'SUCCESS',
+    );
     this.complete(transaction, caller.id);
     this.save();
     return toResponse(transaction);
@@ -238,17 +332,33 @@ export class MockDatabase {
   createPaymentOrder(request: CreatePaymentRequest, caller: MockCaller): PaymentOrder {
     const account = this.findAccount(request.accountNumber);
     if (account.ownerId !== caller.id) {
-      this.audit('payment-service', caller.id, 'PAYMENT_ORDER_CREATED', 'ACCOUNT', request.accountNumber, 'DENIED', {
-        reason: 'account is not owned by the caller',
-      });
+      this.audit(
+        'payment-service',
+        caller.id,
+        'PAYMENT_ORDER_CREATED',
+        'ACCOUNT',
+        request.accountNumber,
+        'DENIED',
+        {
+          reason: 'account is not owned by the caller',
+        },
+      );
       this.save();
       throw MockHttpError.forbidden('you can only pay into your own account');
     }
     const paymentId = uuid();
-    this.audit('payment-service', caller.id, 'PAYMENT_ORDER_CREATED', 'PAYMENT', paymentId, 'SUCCESS', {
-      accountNumber: request.accountNumber,
-      amount: request.amount.toFixed(2),
-    });
+    this.audit(
+      'payment-service',
+      caller.id,
+      'PAYMENT_ORDER_CREATED',
+      'PAYMENT',
+      paymentId,
+      'SUCCESS',
+      {
+        accountNumber: request.accountNumber,
+        amount: request.amount.toFixed(2),
+      },
+    );
     this.save();
     return {
       paymentId,
@@ -352,7 +462,14 @@ export class MockDatabase {
       (a) => a.accountNumber === transaction.receiverAccountNumber && a.status === 'ACTIVE',
     );
     if (receiver) receiver.balance = round(receiver.balance + transaction.amount);
-    this.audit('transaction-service', actor, 'TRANSFER_COMPLETED', 'TRANSACTION', transaction.id, 'SUCCESS');
+    this.audit(
+      'transaction-service',
+      actor,
+      'TRANSFER_COMPLETED',
+      'TRANSACTION',
+      transaction.id,
+      'SUCCESS',
+    );
   }
 
   /** TransactionService.compensateTransaction: refund the sender, mark FLAGGED. */
@@ -362,9 +479,17 @@ export class MockDatabase {
     transaction.status = 'FLAGGED';
     transaction.completedAt = localDateTime();
     transaction.failureReason = `${reason} saga compensation completed.. amount refunded at : ${localDateTime()}`;
-    this.audit('transaction-service', 'system:transaction-service', 'TRANSFER_REFUNDED', 'TRANSACTION', transaction.id, 'SUCCESS', {
-      reason,
-    });
+    this.audit(
+      'transaction-service',
+      'system:transaction-service',
+      'TRANSFER_REFUNDED',
+      'TRANSACTION',
+      transaction.id,
+      'SUCCESS',
+      {
+        reason,
+      },
+    );
   }
 
   // ---------------------------------------------------------------------- helpers
@@ -384,7 +509,7 @@ export class MockDatabase {
   private newAccountNumber(): string {
     let accountNumber: string;
     do {
-      accountNumber = `${1 + Number(randomDigits(1)) % 9}${randomDigits(11)}`;
+      accountNumber = `${1 + (Number(randomDigits(1)) % 9)}${randomDigits(11)}`;
     } while (this.state.accounts.some((a) => a.accountNumber === accountNumber));
     return accountNumber;
   }
@@ -398,7 +523,9 @@ export class MockDatabase {
     outcome: AuditOutcome,
     details?: Record<string, unknown>,
   ): void {
-    this.state.auditEvents.unshift(audit(service, actor, action, resourceType, resourceId, outcome, 0, details));
+    this.state.auditEvents.unshift(
+      audit(service, actor, action, resourceType, resourceId, outcome, 0, details),
+    );
   }
 
   private load(): MockState {

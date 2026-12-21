@@ -5,8 +5,10 @@
       <strong>Banking System</strong>
     </div>
     <h1>Banking with fraud protection built in.</h1>
-    <p>Open accounts, send money and pay by card. Every transfer is screened in real time, and
-      suspicious ones wait for a one-time code sent to you.</p>
+    <p>
+      Open accounts, send money and pay by card. Every transfer is screened in real time, and
+      suspicious ones wait for a one-time code sent to you.
+    </p>
     <ul>
       <li><app-icon name="shield-check" /> Velocity, amount and balance checks on each transfer</li>
       <li><app-icon name="lock" /> Single sign-on with Keycloak, no password stored here</li>
@@ -22,10 +24,17 @@
     }
 
     @if (auth.isMock) {
-      <p class="muted text-sm">The backend is mocked. Pick a demo user to explore the app as them.</p>
+      <p class="muted text-sm">
+        The backend is mocked. Pick a demo user to explore the app as them.
+      </p>
       <div class="demo-users">
         @for (user of demoUsers; track user.key) {
-          <button type="button" class="demo-user" [disabled]="redirecting()" (click)="signInAs(user)">
+          <button
+            type="button"
+            class="demo-user"
+            [disabled]="redirecting()"
+            (click)="signInAs(user)"
+          >
             <span class="avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
             <span class="who">
               <strong>{{ user.firstName }} {{ user.lastName }}</strong>
@@ -42,13 +51,23 @@
       </div>
     } @else {
       <p class="muted text-sm">You will be redirected to the bank's secure sign-in page.</p>
-      <button type="button" class="btn btn-primary btn-block" [disabled]="redirecting()" (click)="signIn()">
+      <button
+        type="button"
+        class="btn btn-primary btn-block"
+        [disabled]="redirecting()"
+        (click)="signIn()"
+      >
         @if (redirecting() === 'keycloak') {
           <app-spinner [size]="16" />
         }
         Continue to secure sign-in
       </button>
-      <button type="button" class="btn btn-secondary btn-block" [disabled]="redirecting()" (click)="signIn(true)">
+      <button
+        type="button"
+        class="btn btn-secondary btn-block"
+        [disabled]="redirecting()"
+        (click)="signIn(true)"
+      >
         Create an account
       </button>
     }
