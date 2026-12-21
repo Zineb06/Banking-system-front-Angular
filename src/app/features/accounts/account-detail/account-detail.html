@@ -1,0 +1,100 @@
+<div class="page">
+  <button type="button" class="btn btn-ghost btn-sm back" (click)="back()">
+    <app-icon name="chevron-left" [size]="16" /> Back
+  </button>
+
+  @if (accountError(); as error) {
+    <app-alert tone="danger" [title]="error.isForbidden ? 'Not your account' : 'Account not available'">
+      {{ error.isForbidden ? 'You can only view accounts you own.' : error.message }}
+    </app-alert>
+  } @else if (account.isLoading() && !account.hasValue()) {
+    <app-spinner label="Loading account…" />
+  } @else if (account.value(); as a) {
+    <app-page-header [eyebrow]="(a.accountType | enumLabel) + ' account'" [title]="a.accountHolderName">
+      @if (isOwner() && a.status === 'ACTIVE') {
+        <ng-container ngProjectAs="[actions]">
+          <a class="btn btn-secondary" routerLink="/payments" [queryParams]="{ account: a.accountNumber }">
+            <app-icon name="card" [size]="16" /> Add money
+          </a>
+          <a class="btn btn-primary" routerLink="/transfers" [queryParams]="{ from: a.accountNumber }">
+            <app-icon name="send" [size]="16" /> Send money
+          </a>
+        </ng-container>
+      }
+      @if (auth.isAdmin() && a.status === 'ACTIVE') {
+        <button actions type="button" class="btn btn-danger" (click)="confirmBlock.set(true)">
+          <app-icon name="ban" [size]="16" /> Block account
+        </button>
+      }
+    </app-page-header>
+
+    @if (a.status === 'BLOCKED') {
+      <app-alert tone="danger" title="This account is blocked">
+        It cannot send money. Accounts are blocked by an administrator, or automatically after three
+        wrong one-time codes on a flagged transfer.
+      </app-alert>
+    }
+
+    <section class="summary">
+      <div class="card balance-card">
+        <div class="row-between">
+          <span class="label">Available balance</span>
+          <button type="button" class="btn btn-ghost btn-icon" title="Refresh balance" aria-label="Refresh balance"
+            [disabled]="refreshingBalance()" (click)="refreshBalance()">
+            @if (refreshingBalance()) {
+              <app-spinner [size]="16" />
+            } @else {
+              <app-icon name="refresh" [size]="16" />
+            }
+          </button>
+        </div>
+        <p class="balance">{{ a.balance | money }}</p>
+        <p class="number mono">
+          {{ a.accountNumber | accountNumber }} <app-copy-button [value]="a.accountNumber" label="account number" />
+        </p>
+      </div>
+
+      <app-panel title="Details">
+        <dl class="details-list">
+          <dt>Status</dt>
+          <dd><app-status-badge [status]="a.status" /></dd>
+          <dt>Type</dt>
+          <dd>{{ a.accountType | enumLabel }}</dd>
+          <dt>Daily transfer limit</dt>
+          <dd>{{ a.dailyTransactionLimit | money }}</dd>
+          <dt>Email</dt>
+          <dd>{{ a.email }}</dd>
+          <dt>Phone</dt>
+          <dd>{{ a.phone }}</dd>
+          <dt>Opened</dt>
+          <dd>{{ a.createdAt | date: 'MMM d, y' }}</dd>
+          @if (auth.isAdmin()) {
+            <dt>Owner id</dt>
+            <dd class="mono">{{ a.ownerId }} <app-copy-button [value]="a.ownerId" label="owner id" /></dd>
+          }
+        </dl>
+      </app-panel>
+    </section>
+
+    <app-panel title="Sent transfers" [subtitle]="'Completed: ' + (totalSent() | money)" [flush]="true">
+      <button panel-actions type="button" class="btn btn-ghost btn-sm" [disabled]="history.isLoading()" (click)="history.reload()">
+        <app-icon name="refresh" [size]="14" /> Refresh
+      </button>
+      @if (historyError(); as error) {
+        <div class="padded"><app-alert tone="danger">{{ error.message }}</app-alert></div>
+      } @else if (history.isLoading() && !history.hasValue()) {
+        <app-spinner label="Loading transfers…" />
+      } @else if (transactions().length) {
+        <app-transaction-table [transactions]="transactions()" [compact]="true" />
+      } @else {
+        <app-empty-state icon="send" title="No transfers sent" message="Transfers sent from this account appear here." />
+      }
+    </app-panel>
+
+    @if (confirmBlock()) {
+      <app-confirm-dialog title="Block this account?" confirmLabel="Block account" [danger]="true" [busy]="blocking()"
+        [message]="'Account ' + a.accountNumber + ' of ' + a.accountHolderName + ' will no longer be able to send money. The action is recorded in the audit trail.'"
+        (confirmed)="block()" (cancelled)="confirmBlock.set(false)" />
+    }
+  }
+</div>
