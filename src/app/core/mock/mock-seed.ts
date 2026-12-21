@@ -21,10 +21,40 @@ const DAY = 24 * 60;
 export function createSeedState(): MockState {
   const n = SEED_ACCOUNT_NUMBERS;
   const accounts: Account[] = [
-    account('a1', n.aliceSavings, alice.sub, 'Alice Demo', alice.email, 'SAVINGS', 28450.75, 120 * DAY),
-    account('a2', n.aliceCurrent, alice.sub, 'Alice Demo', 'alice.work@example.com', 'CURRENT', 4680.2, 60 * DAY),
+    account(
+      'a1',
+      n.aliceSavings,
+      alice.sub,
+      'Alice Demo',
+      alice.email,
+      'SAVINGS',
+      28450.75,
+      120 * DAY,
+    ),
+    account(
+      'a2',
+      n.aliceCurrent,
+      alice.sub,
+      'Alice Demo',
+      'alice.work@example.com',
+      'CURRENT',
+      4680.2,
+      60 * DAY,
+    ),
     account('b1', n.bobCurrent, bob.sub, 'Bob Martin', bob.email, 'CURRENT', 9120, 90 * DAY),
-    { ...account('c1', n.chrisBlocked, CHRIS_ID, 'Chris Lee', 'chris@example.com', 'SAVINGS', 310.4, 200 * DAY), status: 'BLOCKED' },
+    {
+      ...account(
+        'c1',
+        n.chrisBlocked,
+        CHRIS_ID,
+        'Chris Lee',
+        'chris@example.com',
+        'SAVINGS',
+        310.4,
+        200 * DAY,
+      ),
+      status: 'BLOCKED',
+    },
   ];
 
   const transactions: StoredTransaction[] = [
@@ -42,16 +72,94 @@ export function createSeedState(): MockState {
   ];
 
   const auditEvents: AuditEvent[] = [
-    audit('account-service', alice.sub, 'ACCOUNT_CREATED', 'ACCOUNT', n.aliceSavings, 'SUCCESS', 120 * DAY, { accountType: 'SAVINGS' }),
-    audit('account-service', alice.sub, 'ACCOUNT_CREATED', 'ACCOUNT', n.aliceCurrent, 'SUCCESS', 60 * DAY, { accountType: 'CURRENT' }),
-    audit('account-service', bob.sub, 'ACCOUNT_CREATED', 'ACCOUNT', n.bobCurrent, 'SUCCESS', 90 * DAY, { accountType: 'CURRENT' }),
+    audit(
+      'account-service',
+      alice.sub,
+      'ACCOUNT_CREATED',
+      'ACCOUNT',
+      n.aliceSavings,
+      'SUCCESS',
+      120 * DAY,
+      { accountType: 'SAVINGS' },
+    ),
+    audit(
+      'account-service',
+      alice.sub,
+      'ACCOUNT_CREATED',
+      'ACCOUNT',
+      n.aliceCurrent,
+      'SUCCESS',
+      60 * DAY,
+      { accountType: 'CURRENT' },
+    ),
+    audit(
+      'account-service',
+      bob.sub,
+      'ACCOUNT_CREATED',
+      'ACCOUNT',
+      n.bobCurrent,
+      'SUCCESS',
+      90 * DAY,
+      { accountType: 'CURRENT' },
+    ),
     ...transactions.flatMap((t) => transferAudit(t)),
-    audit('transaction-service', alice.sub, 'OTP_VERIFICATION', 'TRANSACTION', transactions[3].id, 'FAILURE', 5 * DAY - 6, { reason: 'otp expired' }),
-    audit('transaction-service', 'system:transaction-service', 'TRANSFER_REFUNDED', 'TRANSACTION', transactions[3].id, 'SUCCESS', 5 * DAY - 6, { reason: 'otp expired.. transaction cancelled.. amount refunded' }),
-    audit('transaction-service', bob.sub, 'TRANSACTION_HISTORY_READ', 'ACCOUNT', n.aliceSavings, 'DENIED', 3 * DAY),
-    audit('account-service', 'system:fraud-detection', 'ACCOUNT_BLOCKED', 'ACCOUNT', n.chrisBlocked, 'SUCCESS', 1 * DAY),
-    audit('payment-service', 'unknown', 'PAYMENT_WEBHOOK', 'PAYMENT', null, 'DENIED', 1 * DAY - 30, { reason: 'missing or invalid signature' }),
-    audit('account-service', admin.sub, 'ACCOUNT_BLOCKED', 'ACCOUNT', '660192837465', 'SUCCESS', 7 * DAY),
+    audit(
+      'transaction-service',
+      alice.sub,
+      'OTP_VERIFICATION',
+      'TRANSACTION',
+      transactions[3].id,
+      'FAILURE',
+      5 * DAY - 6,
+      { reason: 'otp expired' },
+    ),
+    audit(
+      'transaction-service',
+      'system:transaction-service',
+      'TRANSFER_REFUNDED',
+      'TRANSACTION',
+      transactions[3].id,
+      'SUCCESS',
+      5 * DAY - 6,
+      { reason: 'otp expired.. transaction cancelled.. amount refunded' },
+    ),
+    audit(
+      'transaction-service',
+      bob.sub,
+      'TRANSACTION_HISTORY_READ',
+      'ACCOUNT',
+      n.aliceSavings,
+      'DENIED',
+      3 * DAY,
+    ),
+    audit(
+      'account-service',
+      'system:fraud-detection',
+      'ACCOUNT_BLOCKED',
+      'ACCOUNT',
+      n.chrisBlocked,
+      'SUCCESS',
+      1 * DAY,
+    ),
+    audit(
+      'payment-service',
+      'unknown',
+      'PAYMENT_WEBHOOK',
+      'PAYMENT',
+      null,
+      'DENIED',
+      1 * DAY - 30,
+      { reason: 'missing or invalid signature' },
+    ),
+    audit(
+      'account-service',
+      admin.sub,
+      'ACCOUNT_BLOCKED',
+      'ACCOUNT',
+      '660192837465',
+      'SUCCESS',
+      7 * DAY,
+    ),
   ].sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
 
   return {
@@ -120,14 +228,33 @@ function transfer(
 function transferAudit(t: StoredTransaction): AuditEvent[] {
   const minutes = (Date.now() - new Date(t.createdAt).getTime()) / 60_000;
   const events = [
-    audit('transaction-service', t.initiatedBy, 'TRANSFER_INITIATED', 'TRANSACTION', t.id, 'SUCCESS', minutes, {
-      from: t.senderAccountNumber,
-      to: t.receiverAccountNumber,
-      amount: t.amount.toFixed(2),
-    }),
+    audit(
+      'transaction-service',
+      t.initiatedBy,
+      'TRANSFER_INITIATED',
+      'TRANSACTION',
+      t.id,
+      'SUCCESS',
+      minutes,
+      {
+        from: t.senderAccountNumber,
+        to: t.receiverAccountNumber,
+        amount: t.amount.toFixed(2),
+      },
+    ),
   ];
   if (t.status === 'COMPLETED') {
-    events.push(audit('transaction-service', 'system:fraud-detection', 'TRANSFER_COMPLETED', 'TRANSACTION', t.id, 'SUCCESS', minutes - 0.05));
+    events.push(
+      audit(
+        'transaction-service',
+        'system:fraud-detection',
+        'TRANSFER_COMPLETED',
+        'TRANSACTION',
+        t.id,
+        'SUCCESS',
+        minutes - 0.05,
+      ),
+    );
   }
   return events;
 }

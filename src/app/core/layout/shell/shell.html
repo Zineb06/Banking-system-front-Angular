@@ -12,8 +12,12 @@
       @for (section of sections(); track section.title) {
         <p class="nav-title">{{ section.title }}</p>
         @for (item of section.items; track item.path) {
-          <a class="nav-link" [routerLink]="item.path" routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: !!item.exact }">
+          <a
+            class="nav-link"
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          >
             <app-icon [name]="item.icon" />
             {{ item.label }}
           </a>
@@ -29,11 +33,21 @@
     </div>
   </aside>
 
-  <button type="button" class="scrim" aria-label="Close menu" (click)="menuOpen.set(false)"></button>
+  <button
+    type="button"
+    class="scrim"
+    aria-label="Close menu"
+    (click)="menuOpen.set(false)"
+  ></button>
 
   <div class="main">
     <header class="topbar">
-      <button type="button" class="btn btn-ghost btn-icon menu-button" aria-label="Open menu" (click)="menuOpen.set(true)">
+      <button
+        type="button"
+        class="btn btn-ghost btn-icon menu-button"
+        aria-label="Open menu"
+        (click)="menuOpen.set(true)"
+      >
         <app-icon name="menu" />
       </button>
 
@@ -56,11 +70,20 @@
           <span class="avatar">{{ initials() }}</span>
           <span class="user-text">
             <strong>{{ user.fullName }}</strong>
-            <small>{{ user.roles.length ? (user.roles[0] | enumLabel) : 'No banking role' }} · {{ user.email }}</small>
+            <small
+              >{{ user.roles.length ? (user.roles[0] | enumLabel) : 'No banking role' }} ·
+              {{ user.email }}</small
+            >
           </span>
         </div>
       }
-      <button type="button" class="btn btn-ghost btn-icon" aria-label="Sign out" title="Sign out" (click)="auth.logout()">
+      <button
+        type="button"
+        class="btn btn-ghost btn-icon"
+        aria-label="Sign out"
+        title="Sign out"
+        (click)="auth.logout()"
+      >
         <app-icon name="logout" />
       </button>
     </header>
@@ -76,7 +99,12 @@
 }
 
 @if (resetOpen()) {
-  <app-confirm-dialog title="Reset demo data?" confirmLabel="Reset" [danger]="true"
+  <app-confirm-dialog
+    title="Reset demo data?"
+    confirmLabel="Reset"
+    [danger]="true"
     message="Accounts, transfers, OTP emails and audit events go back to their starting state."
-    (confirmed)="resetDemoData()" (cancelled)="resetOpen.set(false)" />
+    (confirmed)="resetDemoData()"
+    (cancelled)="resetOpen.set(false)"
+  />
 }

@@ -9,13 +9,39 @@ import { Icon, IconName } from '@shared/components/icon/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, Icon],
   styles: `
-    :host { display: grid; place-items: center; min-height: 70vh; padding: var(--space-6); text-align: center; }
-    .box { display: grid; justify-items: center; gap: var(--space-3); max-width: 440px; }
-    .icon-box { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
-      background: var(--color-neutral-soft); color: var(--color-text-muted); }
-    .code { color: var(--color-primary); font-weight: 700; letter-spacing: .12em; }
-    h1 { font-size: 1.6rem; }
-    p { color: var(--color-text-muted); }
+    :host {
+      display: grid;
+      place-items: center;
+      min-height: 70vh;
+      padding: var(--space-6);
+      text-align: center;
+    }
+    .box {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-3);
+      max-width: 440px;
+    }
+    .icon-box {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-neutral-soft);
+      color: var(--color-text-muted);
+    }
+    .code {
+      color: var(--color-primary);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    h1 {
+      font-size: 1.6rem;
+    }
+    p {
+      color: var(--color-text-muted);
+    }
   `,
   template: `
     <div class="box">

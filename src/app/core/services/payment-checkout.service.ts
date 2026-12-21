@@ -36,7 +36,11 @@ export class PaymentCheckoutService {
   /** In mock mode, the open demo checkout (rendered by the payments page). */
   readonly mockRequest = signal<MockCheckoutRequest | null>(null);
 
-  open(order: PaymentOrder, payer: CurrentUser | null, description?: string): Promise<CheckoutResult> {
+  open(
+    order: PaymentOrder,
+    payer: CurrentUser | null,
+    description?: string,
+  ): Promise<CheckoutResult> {
     return environment.useMockBackend
       ? this.openMock(order)
       : this.openRazorpay(order, payer, description);
@@ -76,7 +80,8 @@ export class PaymentCheckoutService {
     this.scriptLoading ??= new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = CHECKOUT_SCRIPT;
-      script.onload = () => resolve((window as unknown as { Razorpay: RazorpayConstructor }).Razorpay);
+      script.onload = () =>
+        resolve((window as unknown as { Razorpay: RazorpayConstructor }).Razorpay);
       script.onerror = () => {
         this.scriptLoading = null;
         reject(new Error('Razorpay Checkout could not be loaded.'));

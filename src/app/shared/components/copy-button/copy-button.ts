@@ -7,14 +7,35 @@ import { Icon } from '../icon/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   styles: `
-    button { display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0;
-      border-radius: var(--radius-sm); background: none; color: var(--color-text-subtle); cursor: pointer; vertical-align: middle; }
-    button:hover { background: var(--color-neutral-soft); color: var(--color-text); }
-    .done { color: var(--color-success); }
+    button {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: none;
+      color: var(--color-text-subtle);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    button:hover {
+      background: var(--color-neutral-soft);
+      color: var(--color-text);
+    }
+    .done {
+      color: var(--color-success);
+    }
   `,
   template: `
-    <button type="button" [class.done]="copied()" [attr.aria-label]="'Copy ' + label()" [title]="copied() ? 'Copied' : 'Copy'"
-      (click)="copy($event)">
+    <button
+      type="button"
+      [class.done]="copied()"
+      [attr.aria-label]="'Copy ' + label()"
+      [title]="copied() ? 'Copied' : 'Copy'"
+      (click)="copy($event)"
+    >
       <app-icon [name]="copied() ? 'check' : 'copy'" [size]="14" />
     </button>
   `,

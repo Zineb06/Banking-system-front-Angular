@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  OnInit,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl } from '@angular/forms';
 import { firstErrorMessage } from '@shared/utils/validation-messages';
@@ -16,11 +25,26 @@ let nextId = 0;
   selector: 'app-form-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    :host { display: grid; gap: 6px; }
-    label { font-size: .84rem; font-weight: 600; }
-    .optional { color: var(--color-text-subtle); font-weight: 400; }
-    .hint { color: var(--color-text-muted); font-size: .78rem; }
-    .error { color: var(--color-danger); font-size: .78rem; }
+    :host {
+      display: grid;
+      gap: 6px;
+    }
+    label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .optional {
+      color: var(--color-text-subtle);
+      font-weight: 400;
+    }
+    .hint {
+      color: var(--color-text-muted);
+      font-size: 0.78rem;
+    }
+    .error {
+      color: var(--color-danger);
+      font-size: 0.78rem;
+    }
   `,
   template: `
     <label [attr.for]="forId()">

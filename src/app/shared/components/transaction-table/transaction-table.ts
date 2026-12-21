@@ -13,10 +13,21 @@ import { StatusBadge } from '../status-badge/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, AccountNumberPipe, MoneyPipe, ShortIdPipe, StatusBadge],
   styles: `
-    .description { font-weight: 600; }
-    .route { white-space: nowrap; }
-    .arrow { margin: 0 4px; color: var(--color-text-subtle); }
-    @media (max-width: 720px) { .hide-sm { display: none; } }
+    .description {
+      font-weight: 600;
+    }
+    .route {
+      white-space: nowrap;
+    }
+    .arrow {
+      margin: 0 4px;
+      color: var(--color-text-subtle);
+    }
+    @media (max-width: 720px) {
+      .hide-sm {
+        display: none;
+      }
+    }
   `,
   template: `
     <div class="table-wrapper">
@@ -35,14 +46,17 @@ import { StatusBadge } from '../status-badge/status-badge';
         <tbody>
           @for (t of transactions(); track t.id) {
             <tr class="row-link" tabindex="0" (click)="open(t)" (keydown.enter)="open(t)">
-              <td class="muted text-sm">{{ t.createdAt | date: 'MMM d, y' }}<br />{{ t.createdAt | date: 'HH:mm' }}</td>
+              <td class="muted text-sm">
+                {{ t.createdAt | date: 'MMM d, y' }}<br />{{ t.createdAt | date: 'HH:mm' }}
+              </td>
               <td>
                 <p class="description">{{ t.description || 'Transfer' }}</p>
                 <p class="subtle text-xs mono">Ref {{ t.referenceNumber | shortId }}</p>
               </td>
               @if (!compact()) {
                 <td class="hide-sm route mono">
-                  {{ t.senderAccountNumber | accountNumber: 'masked' }}<span class="arrow">→</span>{{ t.receiverAccountNumber | accountNumber: 'masked' }}
+                  {{ t.senderAccountNumber | accountNumber: 'masked' }}<span class="arrow">→</span
+                  >{{ t.receiverAccountNumber | accountNumber: 'masked' }}
                 </td>
               }
               <td><app-status-badge [status]="t.status" /></td>

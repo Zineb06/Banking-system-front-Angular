@@ -10,17 +10,31 @@ import { Icon } from '../icon/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   styles: `
-    :host { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+    :host {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
   `,
   template: `
     <span class="muted text-sm">Page {{ page() + 1 }} · {{ itemCount() }} shown</span>
     <div class="row">
-      <button type="button" class="btn btn-secondary btn-sm" [disabled]="page() === 0 || disabled()"
-        (click)="pageChange.emit(page() - 1)">
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        [disabled]="page() === 0 || disabled()"
+        (click)="pageChange.emit(page() - 1)"
+      >
         <app-icon name="chevron-left" [size]="16" /> Previous
       </button>
-      <button type="button" class="btn btn-secondary btn-sm" [disabled]="!hasNext() || disabled()"
-        (click)="pageChange.emit(page() + 1)">
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        [disabled]="!hasNext() || disabled()"
+        (click)="pageChange.emit(page() + 1)"
+      >
         Next <app-icon name="chevron-right" [size]="16" />
       </button>
     </div>

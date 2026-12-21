@@ -14,12 +14,25 @@ import { StatusBadge } from '../status-badge/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, RouterLink, EnumLabelPipe, CopyButton, Modal, StatusBadge],
   styles: `
-    h3 { margin: var(--space-5) 0 var(--space-3); font-size: .9rem; }
-    .facts { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-muted); }
+    h3 {
+      margin: var(--space-5) 0 var(--space-3);
+      font-size: 0.9rem;
+    }
+    .facts {
+      margin: 0;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-muted);
+    }
   `,
   template: `
     @let e = event();
-    <app-modal [title]="(e.action | enumLabel)" [subtitle]="e.service" [width]="600" (closed)="closed.emit()">
+    <app-modal
+      [title]="e.action | enumLabel"
+      [subtitle]="e.service"
+      [width]="600"
+      (closed)="closed.emit()"
+    >
       <dl class="details-list">
         <dt>Outcome</dt>
         <dd><app-status-badge [status]="e.outcome" /></dd>
@@ -30,15 +43,23 @@ import { StatusBadge } from '../status-badge/status-badge';
         <dt>Actor</dt>
         <dd class="mono text-sm">
           {{ e.actor }} <app-copy-button [value]="e.actor" label="actor" />
-          <a class="text-xs" style="margin-left: 6px" [routerLink]="['/admin/audit']" [queryParams]="{ actor: e.actor }"
-            (click)="closed.emit()">All events by this actor</a>
+          <a
+            class="text-xs"
+            style="margin-left: 6px"
+            [routerLink]="['/admin/audit']"
+            [queryParams]="{ actor: e.actor }"
+            (click)="closed.emit()"
+            >All events by this actor</a
+          >
         </dd>
         <dt>Resource</dt>
         <dd>
           @if (e.resourceId) {
             {{ e.resourceType | enumLabel }}
             @if (resourceLink(); as link) {
-              <a class="mono text-sm" [routerLink]="link" (click)="closed.emit()">{{ e.resourceId }}</a>
+              <a class="mono text-sm" [routerLink]="link" (click)="closed.emit()">{{
+                e.resourceId
+              }}</a>
             } @else {
               <span class="mono text-sm">{{ e.resourceId }}</span>
             }
@@ -49,7 +70,9 @@ import { StatusBadge } from '../status-badge/status-badge';
         <dt>IP address</dt>
         <dd class="mono text-sm">{{ e.ip || '—' }}</dd>
         <dt>Event id</dt>
-        <dd class="mono text-sm">{{ e.eventId }} <app-copy-button [value]="e.eventId" label="event id" /></dd>
+        <dd class="mono text-sm">
+          {{ e.eventId }} <app-copy-button [value]="e.eventId" label="event id" />
+        </dd>
       </dl>
 
       @if (details().length) {

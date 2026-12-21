@@ -1,12 +1,29 @@
 <div class="page">
-  <app-page-header eyebrow="Administration" title="Audit trail"
-    description="Append-only record of sensitive actions across the services: who did what, to which resource, and whether it was allowed.">
-    <button actions type="button" class="btn btn-secondary" [disabled]="events.isLoading()" (click)="events.reload()">
+  <app-page-header
+    eyebrow="Administration"
+    title="Audit trail"
+    description="Append-only record of sensitive actions across the services: who did what, to which resource, and whether it was allowed."
+  >
+    <button
+      actions
+      type="button"
+      class="btn btn-secondary"
+      [disabled]="events.isLoading()"
+      (click)="events.reload()"
+    >
       <app-icon name="refresh" [size]="16" /> Refresh
     </button>
   </app-page-header>
 
-  <app-panel title="Events" [subtitle]="activeFilterCount() ? activeFilterCount() + ' filter(s) applied · exact match' : 'Newest first'" [flush]="true">
+  <app-panel
+    title="Events"
+    [subtitle]="
+      activeFilterCount()
+        ? activeFilterCount() + ' filter(s) applied · exact match'
+        : 'Newest first'
+    "
+    [flush]="true"
+  >
     <form class="filters" [formGroup]="filters" (ngSubmit)="search()">
       <label>
         Actor
@@ -14,7 +31,12 @@
       </label>
       <label>
         Action
-        <input class="input" formControlName="action" list="audit-actions" placeholder="e.g. TRANSFER_INITIATED" />
+        <input
+          class="input"
+          formControlName="action"
+          list="audit-actions"
+          placeholder="e.g. TRANSFER_INITIATED"
+        />
         <datalist id="audit-actions">
           @for (action of actions; track action) {
             <option [value]="action">{{ action | enumLabel }}</option>
@@ -23,7 +45,11 @@
       </label>
       <label>
         Resource id
-        <input class="input mono" formControlName="resourceId" placeholder="Account number or transaction id" />
+        <input
+          class="input mono"
+          formControlName="resourceId"
+          placeholder="Account number or transaction id"
+        />
       </label>
       <label>
         Outcome
@@ -40,7 +66,9 @@
             <option [ngValue]="size">{{ size }} / page</option>
           }
         </select>
-        <button type="submit" class="btn btn-primary"><app-icon name="search" [size]="16" /> Search</button>
+        <button type="submit" class="btn btn-primary">
+          <app-icon name="search" [size]="16" /> Search
+        </button>
         @if (activeFilterCount()) {
           <button type="button" class="btn btn-ghost" (click)="clear()">Clear</button>
         }
@@ -49,19 +77,30 @@
 
     @if (error(); as error) {
       <div style="padding: 0 var(--space-6) var(--space-6)">
-        <app-alert tone="danger" title="Audit events could not be loaded">{{ error.message }}</app-alert>
+        <app-alert tone="danger" title="Audit events could not be loaded">{{
+          error.message
+        }}</app-alert>
       </div>
     } @else if (events.isLoading() && !rows().length) {
       <app-spinner label="Searching the audit trail…" />
     } @else if (rows().length) {
       <app-audit-table [events]="rows()" (selected)="selected.set($event)" />
     } @else {
-      <app-empty-state icon="audit" title="No matching events"
-        message="Filters match exact values. Check the actor id, action name or resource id." />
+      <app-empty-state
+        icon="audit"
+        title="No matching events"
+        message="Filters match exact values. Check the actor id, action name or resource id."
+      />
     }
 
-    <app-pagination panel-footer [page]="page()" [hasNext]="hasNext()" [itemCount]="rows().length"
-      [disabled]="events.isLoading()" (pageChange)="goToPage($event)" />
+    <app-pagination
+      panel-footer
+      [page]="page()"
+      [hasNext]="hasNext()"
+      [itemCount]="rows().length"
+      [disabled]="events.isLoading()"
+      (pageChange)="goToPage($event)"
+    />
   </app-panel>
 </div>
 

@@ -30,8 +30,21 @@ import { MoneyPipe } from '@shared/pipes/money.pipe';
   selector: 'app-account-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe, RouterLink, Alert, ConfirmDialog, CopyButton, EmptyState, Icon, PageHeader, Panel, Spinner,
-    StatusBadge, TransactionTable, AccountNumberPipe, EnumLabelPipe, MoneyPipe,
+    DatePipe,
+    RouterLink,
+    Alert,
+    ConfirmDialog,
+    CopyButton,
+    EmptyState,
+    Icon,
+    PageHeader,
+    Panel,
+    Spinner,
+    StatusBadge,
+    TransactionTable,
+    AccountNumberPipe,
+    EnumLabelPipe,
+    MoneyPipe,
   ],
   templateUrl: './account-detail.html',
   styleUrl: './account-detail.scss',
@@ -58,7 +71,9 @@ export class AccountDetail {
 
   protected readonly accountError = computed(() => errorOf(this.account.error()));
   protected readonly historyError = computed(() => errorOf(this.history.error()));
-  protected readonly transactions = computed(() => (this.history.hasValue() ? this.history.value() : []));
+  protected readonly transactions = computed(() =>
+    this.history.hasValue() ? this.history.value() : [],
+  );
   protected readonly totalSent = computed(() =>
     this.transactions()
       .filter((t) => t.status === 'COMPLETED')

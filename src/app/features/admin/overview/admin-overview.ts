@@ -24,16 +24,48 @@ const DAY_MS = 24 * 60 * 60 * 1000;
   selector: 'app-admin-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe, RouterLink, Alert, AuditEventDialog, AuditTable, EmptyState, Icon, PageHeader, Panel, Spinner, StatCard,
+    DatePipe,
+    RouterLink,
+    Alert,
+    AuditEventDialog,
+    AuditTable,
+    EmptyState,
+    Icon,
+    PageHeader,
+    Panel,
+    Spinner,
+    StatCard,
     LookupForm,
   ],
   templateUrl: './admin-overview.html',
   styles: `
-    .layout { display: grid; grid-template-columns: 1.3fr .7fr; gap: var(--space-4); align-items: start; }
-    .blocked { list-style: none; margin: 0; padding: 0; display: grid; }
-    .blocked li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
-    .blocked li:last-child { border-bottom: 0; }
-    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+    .blocked {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+    }
+    .blocked li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .blocked li:last-child {
+      border-bottom: 0;
+    }
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
   `,
 })
 export class AdminOverview {
@@ -59,11 +91,17 @@ export class AdminOverview {
   protected readonly failedOtps = computed(() =>
     this.events().filter((e) => e.action === 'OTP_VERIFICATION' && e.outcome === 'FAILURE'),
   );
-  protected readonly refunds = computed(() => this.events().filter((e) => e.action === 'TRANSFER_REFUNDED'));
+  protected readonly refunds = computed(() =>
+    this.events().filter((e) => e.action === 'TRANSFER_REFUNDED'),
+  );
   protected readonly blockedAccounts = computed(() =>
-    this.events().filter((e) => e.action === 'ACCOUNT_BLOCKED' && e.resourceId).slice(0, 6),
+    this.events()
+      .filter((e) => e.action === 'ACCOUNT_BLOCKED' && e.resourceId)
+      .slice(0, 6),
   );
   protected readonly securityEvents = computed(() =>
-    this.events().filter((e) => e.outcome !== 'SUCCESS').slice(0, 8),
+    this.events()
+      .filter((e) => e.outcome !== 'SUCCESS')
+      .slice(0, 8),
   );
 }

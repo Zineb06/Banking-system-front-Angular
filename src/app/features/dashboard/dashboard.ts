@@ -19,8 +19,17 @@ import { MoneyPipe } from '@shared/pipes/money.pipe';
   selector: 'app-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink, AccountCard, Alert, EmptyState, Icon, PageHeader, Panel, Spinner, StatCard,
-    TransactionTable, MoneyPipe,
+    RouterLink,
+    AccountCard,
+    Alert,
+    EmptyState,
+    Icon,
+    PageHeader,
+    Panel,
+    Spinner,
+    StatCard,
+    TransactionTable,
+    MoneyPipe,
   ],
   templateUrl: './dashboard.html',
 })
@@ -36,7 +45,9 @@ export class Dashboard {
     return `${part}, ${this.auth.user()?.firstName || 'there'}`;
   });
 
-  protected readonly totalBalance = computed(() => this.money.transform(this.accounts.totalBalance()));
+  protected readonly totalBalance = computed(() =>
+    this.money.transform(this.accounts.totalBalance()),
+  );
   protected readonly recent = computed(() => this.transactions.transactions().slice(0, 6));
   protected readonly sentThisMonth = computed(() => {
     const month = new Date().toISOString().slice(0, 7);

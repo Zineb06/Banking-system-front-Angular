@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -25,8 +33,19 @@ import { TransferForm } from './transfer-form';
   selector: 'app-transfers',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink, Alert, EmptyState, Icon, OtpDialog, PageHeader, Panel, SagaTimeline, Spinner, StatusBadge,
-    AccountNumberPipe, MoneyPipe, TransferForm,
+    RouterLink,
+    Alert,
+    EmptyState,
+    Icon,
+    OtpDialog,
+    PageHeader,
+    Panel,
+    SagaTimeline,
+    Spinner,
+    StatusBadge,
+    AccountNumberPipe,
+    MoneyPipe,
+    TransferForm,
   ],
   templateUrl: './transfers.html',
   styleUrl: './transfers.scss',

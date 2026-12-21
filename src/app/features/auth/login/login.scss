@@ -95,7 +95,9 @@
   background: var(--color-surface);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 
   &:hover:not(:disabled) {
     border-color: var(--color-primary);

@@ -1,7 +1,16 @@
 <div class="page">
-  <app-page-header eyebrow="Administration" [title]="'Welcome, ' + (auth.user()?.firstName || 'admin')"
-    description="Security signals from the latest audit events, and quick access to any account or transfer.">
-    <button actions type="button" class="btn btn-secondary" [disabled]="recent.isLoading()" (click)="recent.reload()">
+  <app-page-header
+    eyebrow="Administration"
+    [title]="'Welcome, ' + (auth.user()?.firstName || 'admin')"
+    description="Security signals from the latest audit events, and quick access to any account or transfer."
+  >
+    <button
+      actions
+      type="button"
+      class="btn btn-secondary"
+      [disabled]="recent.isLoading()"
+      (click)="recent.reload()"
+    >
       <app-icon name="refresh" [size]="16" /> Refresh
     </button>
   </app-page-header>
@@ -11,31 +20,66 @@
   </app-panel>
 
   @if (error(); as error) {
-    <app-alert tone="danger" title="Audit events could not be loaded">{{ error.message }}</app-alert>
+    <app-alert tone="danger" title="Audit events could not be loaded">{{
+      error.message
+    }}</app-alert>
   }
 
   <section class="grid-4">
-    <app-stat-card label="Events in 24 h" [value]="last24h().length" icon="activity" tone="info"
-      [hint]="'of the latest ' + events().length" />
-    <app-stat-card label="Access denied" [value]="denied().length" icon="ban"
-      [tone]="denied().length ? 'danger' : 'success'" hint="Ownership or role checks" />
-    <app-stat-card label="Failed OTPs" [value]="failedOtps().length" icon="lock"
-      [tone]="failedOtps().length ? 'warning' : 'success'" hint="Wrong or expired codes" />
-    <app-stat-card label="Refunded transfers" [value]="refunds().length" icon="shield" tone="neutral"
-      hint="Saga compensations" />
+    <app-stat-card
+      label="Events in 24 h"
+      [value]="last24h().length"
+      icon="activity"
+      tone="info"
+      [hint]="'of the latest ' + events().length"
+    />
+    <app-stat-card
+      label="Access denied"
+      [value]="denied().length"
+      icon="ban"
+      [tone]="denied().length ? 'danger' : 'success'"
+      hint="Ownership or role checks"
+    />
+    <app-stat-card
+      label="Failed OTPs"
+      [value]="failedOtps().length"
+      icon="lock"
+      [tone]="failedOtps().length ? 'warning' : 'success'"
+      hint="Wrong or expired codes"
+    />
+    <app-stat-card
+      label="Refunded transfers"
+      [value]="refunds().length"
+      icon="shield"
+      tone="neutral"
+      hint="Saga compensations"
+    />
   </section>
 
   <div class="layout">
     <app-panel title="Security events" subtitle="Latest denied or failed actions" [flush]="true">
-      <a panel-actions class="btn btn-ghost btn-sm" routerLink="/admin/audit" [queryParams]="{ outcome: 'DENIED' }">
+      <a
+        panel-actions
+        class="btn btn-ghost btn-sm"
+        routerLink="/admin/audit"
+        [queryParams]="{ outcome: 'DENIED' }"
+      >
         All denied <app-icon name="arrow-right" [size]="14" />
       </a>
       @if (recent.isLoading() && !events().length) {
         <app-spinner label="Loading events…" />
       } @else if (securityEvents().length) {
-        <app-audit-table [events]="securityEvents()" [compact]="true" (selected)="selected.set($event)" />
+        <app-audit-table
+          [events]="securityEvents()"
+          [compact]="true"
+          (selected)="selected.set($event)"
+        />
       } @else {
-        <app-empty-state icon="shield-check" title="Nothing suspicious" message="No denied or failed action in the latest events." />
+        <app-empty-state
+          icon="shield-check"
+          title="Nothing suspicious"
+          message="No denied or failed action in the latest events."
+        />
       }
     </app-panel>
 
@@ -45,15 +89,24 @@
           @for (event of blockedAccounts(); track event.eventId) {
             <li>
               <div>
-                <a class="mono" [routerLink]="['/accounts', event.resourceId]">{{ event.resourceId }}</a>
-                <p class="muted text-xs">by {{ event.actor.startsWith('system:') ? 'fraud detection' : 'an administrator' }}</p>
+                <a class="mono" [routerLink]="['/accounts', event.resourceId]">{{
+                  event.resourceId
+                }}</a>
+                <p class="muted text-xs">
+                  by
+                  {{ event.actor.startsWith('system:') ? 'fraud detection' : 'an administrator' }}
+                </p>
               </div>
               <span class="muted text-xs">{{ event.occurredAt | date: 'MMM d, HH:mm' }}</span>
             </li>
           }
         </ul>
       } @else {
-        <app-empty-state icon="check" title="No account blocked" message="Blocked accounts appear here." />
+        <app-empty-state
+          icon="check"
+          title="No account blocked"
+          message="Blocked accounts appear here."
+        />
       }
     </app-panel>
   </div>

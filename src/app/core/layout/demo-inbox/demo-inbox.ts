@@ -13,14 +13,38 @@ import { Modal } from '@shared/components/modal/modal';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, EmptyState, Modal],
   styles: `
-    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-    li { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-    .otp { display: inline-block; margin-top: var(--space-2); padding: 4px 12px; border-radius: var(--radius-sm);
-      background: var(--color-primary-soft); color: var(--color-primary); font-family: var(--font-mono); font-size: 1.15rem;
-      font-weight: 700; letter-spacing: .25em; }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-3);
+    }
+    li {
+      padding: var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+    .otp {
+      display: inline-block;
+      margin-top: var(--space-2);
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+    }
   `,
   template: `
-    <app-modal title="Demo inbox" subtitle="OTP emails sent by notification-service" [width]="560" (closed)="closed.emit()">
+    <app-modal
+      title="Demo inbox"
+      subtitle="OTP emails sent by notification-service"
+      [width]="560"
+      (closed)="closed.emit()"
+    >
       @if (db.mailbox().length) {
         <ul>
           @for (mail of db.mailbox(); track mail.id) {
@@ -36,8 +60,11 @@ import { Modal } from '@shared/components/modal/modal';
           }
         </ul>
       } @else {
-        <app-empty-state icon="mail" title="No emails yet"
-          message="When the fraud check flags a transfer, the one-time code appears here." />
+        <app-empty-state
+          icon="mail"
+          title="No emails yet"
+          message="When the fraud check flags a transfer, the one-time code appears here."
+        />
       }
     </app-modal>
   `,

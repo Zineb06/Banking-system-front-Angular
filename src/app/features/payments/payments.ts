@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -34,14 +42,44 @@ import { MockCheckout } from './mock-checkout';
   selector: 'app-payments',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe, ReactiveFormsModule, RouterLink, Alert, CopyButton, EmptyState, FormField, Icon, PageHeader, Panel,
-    Spinner, StatusBadge, AccountNumberPipe, EnumLabelPipe, MoneyPipe, MockCheckout,
+    DatePipe,
+    ReactiveFormsModule,
+    RouterLink,
+    Alert,
+    CopyButton,
+    EmptyState,
+    FormField,
+    Icon,
+    PageHeader,
+    Panel,
+    Spinner,
+    StatusBadge,
+    AccountNumberPipe,
+    EnumLabelPipe,
+    MoneyPipe,
+    MockCheckout,
   ],
   templateUrl: './payments.html',
   styles: `
-    .layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--space-4); align-items: start; }
-    .steps { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.1rem; color: var(--color-text-muted); font-size: .84rem; }
-    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-4);
+      align-items: start;
+    }
+    .steps {
+      display: grid;
+      gap: var(--space-2);
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--color-text-muted);
+      font-size: 0.84rem;
+    }
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
   `,
 })
 export class Payments {
@@ -61,7 +99,10 @@ export class Payments {
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     accountNumber: ['', Validators.required],
-    amount: [null as number | null, [Validators.required, Validators.min(1), Validators.max(500_000), moneyValidator]],
+    amount: [
+      null as number | null,
+      [Validators.required, Validators.min(1), Validators.max(500_000), moneyValidator],
+    ],
     description: ['', Validators.maxLength(255)],
   });
 
@@ -81,7 +122,11 @@ export class Payments {
       return;
     }
     const { accountNumber, amount, description } = this.form.getRawValue();
-    const request = { accountNumber, amount: Number(amount), description: description.trim() || undefined };
+    const request = {
+      accountNumber,
+      amount: Number(amount),
+      description: description.trim() || undefined,
+    };
 
     this.creating.set(true);
     this.error.set(null);
@@ -91,7 +136,12 @@ export class Payments {
       .subscribe({
         next: (order) => {
           this.creating.set(false);
-          this.orders.add({ ...order, accountNumber, description: request.description ?? null, createdAt: new Date().toISOString() });
+          this.orders.add({
+            ...order,
+            accountNumber,
+            description: request.description ?? null,
+            createdAt: new Date().toISOString(),
+          });
           this.form.reset({ accountNumber });
           void this.pay(order);
         },
@@ -109,7 +159,10 @@ export class Payments {
       if (result === 'paid') {
         // confirmed to the backend by the webhook; shown as pending until then
         this.orders.setStatus(order.paymentId, 'PENDING');
-        this.toasts.success('Payment submitted', 'Your account is credited once Razorpay confirms the payment.');
+        this.toasts.success(
+          'Payment submitted',
+          'Your account is credited once Razorpay confirms the payment.',
+        );
       } else {
         this.toasts.info('Payment not completed', 'You can resume it from the order list.');
       }
