@@ -1,0 +1,58 @@
+.back {
+  justify-self: start;
+  margin-bottom: calc(var(--space-4) * -1);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+  gap: var(--space-4);
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.balance-card {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: linear-gradient(140deg, var(--color-sidebar) 0%, #155a44 100%);
+  border: 0;
+  color: #fff;
+
+  .label {
+    color: #a9c7bb;
+    font-size: 0.86rem;
+  }
+
+  .btn-ghost {
+    color: #cfe3da;
+
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 10%);
+      color: #fff;
+    }
+  }
+}
+
+.balance {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  color: #cfe3da;
+  letter-spacing: 0.08em;
+
+  app-copy-button ::ng-deep button {
+    color: #a9c7bb;
+  }
+}
+
+.padded {
+  padding: 0 var(--space-6) var(--space-6);
+}
