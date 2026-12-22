@@ -59,15 +59,6 @@
   font-size: 1.05rem;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-md);
-  background: var(--color-primary);
-}
-
 .login-card {
   display: grid;
   gap: var(--space-4);
