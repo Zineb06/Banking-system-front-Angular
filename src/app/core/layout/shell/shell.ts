@@ -15,6 +15,7 @@ import { MockDatabase } from '@core/mock/mock-database';
 import { ToastService } from '@core/services/toast.service';
 import { Icon } from '@shared/components/icon/icon';
 import { ConfirmDialog } from '@shared/components/confirm-dialog/confirm-dialog';
+import { Logo } from '@shared/components/logo/logo';
 import { EnumLabelPipe } from '@shared/pipes/enum-label.pipe';
 import { DemoInbox } from '../demo-inbox/demo-inbox';
 import { navigationFor } from '../navigation';
@@ -28,6 +29,7 @@ import { navigationFor } from '../navigation';
     RouterLink,
     RouterLinkActive,
     Icon,
+    Logo,
     ConfirmDialog,
     EnumLabelPipe,
     DemoInbox,

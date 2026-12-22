@@ -3,6 +3,7 @@ import { AuthService } from '@core/auth/auth.service';
 import { DEMO_USERS, DemoUser } from '@core/mock/demo-users';
 import { Alert } from '@shared/components/alert/alert';
 import { Icon } from '@shared/components/icon/icon';
+import { Logo } from '@shared/components/logo/logo';
 import { Spinner } from '@shared/components/spinner/spinner';
 import { EnumLabelPipe } from '@shared/pipes/enum-label.pipe';
 
@@ -10,7 +11,7 @@ import { EnumLabelPipe } from '@shared/pipes/enum-label.pipe';
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Alert, Icon, Spinner, EnumLabelPipe],
+  imports: [Alert, Icon, Logo, Spinner, EnumLabelPipe],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
