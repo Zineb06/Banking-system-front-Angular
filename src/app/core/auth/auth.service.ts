@@ -64,6 +64,15 @@ export class AuthService {
     return this.isAdmin() && !this.isCustomer() ? '/admin' : '/dashboard';
   }
 
+  /**
+   * The sign-in form: checks the credentials with the identity provider and starts the session.
+   * Returns where to go next. Rejects with a SignInError the form can show.
+   */
+  async signInWithPassword(email: string, password: string, returnUrl = '/'): Promise<string> {
+    this.setTokens(await this.provider.signInWithPassword(email.trim(), password));
+    return returnUrl === '/' ? this.homeUrl() : returnUrl;
+  }
+
   /** Starts the authorization code flow with PKCE: leaves the app for the sign-in page. */
   async login({ returnUrl = '/', loginHint, register }: LoginOptions = {}): Promise<void> {
     const codeVerifier = randomString(64);

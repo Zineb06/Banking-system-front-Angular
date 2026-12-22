@@ -50,26 +50,74 @@
         }
       </div>
     } @else {
-      <p class="muted text-sm">You will be redirected to the bank's secure sign-in page.</p>
-      <button
-        type="button"
-        class="btn btn-primary btn-block"
-        [disabled]="redirecting()"
-        (click)="signIn()"
-      >
-        @if (redirecting() === 'keycloak') {
-          <app-spinner [size]="16" />
-        }
-        Continue to secure sign-in
-      </button>
-      <button
-        type="button"
-        class="btn btn-secondary btn-block"
-        [disabled]="redirecting()"
-        (click)="signIn(true)"
-      >
-        Create an account
-      </button>
+      <p class="muted text-sm">Use the email and password of your banking account.</p>
+
+      @if (signInError(); as message) {
+        <app-alert tone="danger">{{ message }}</app-alert>
+      }
+
+      <form class="sign-in-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <app-form-field
+          label="Email"
+          for="email"
+          [control]="form.controls.email"
+          [messages]="{ email: 'Enter a valid email address.' }"
+        >
+          <input
+            id="email"
+            class="input"
+            type="email"
+            formControlName="email"
+            autocomplete="username"
+            placeholder="you@example.com"
+          />
+        </app-form-field>
+
+        <app-form-field label="Password" for="password" [control]="form.controls.password">
+          <div class="password">
+            <input
+              id="password"
+              class="input"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="btn btn-ghost btn-icon reveal"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              [attr.aria-pressed]="showPassword()"
+              (click)="showPassword.set(!showPassword())"
+            >
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="16" />
+            </button>
+          </div>
+        </app-form-field>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="signingIn()">
+          @if (signingIn()) {
+            <app-spinner [size]="16" />
+            Signing in
+          } @else {
+            Sign in
+          }
+        </button>
+      </form>
+
+      <p class="register muted text-sm">
+        New customer?
+        <button
+          type="button"
+          class="link-button"
+          [disabled]="redirecting() || signingIn()"
+          (click)="register()"
+        >
+          @if (redirecting() === 'register') {
+            <app-spinner [size]="14" />
+          }
+          Create an account
+        </button>
+      </p>
     }
   </section>
 </div>

@@ -43,8 +43,10 @@ The gateway also allows CORS from the origins in its `CORS_ALLOWED_ORIGINS` sett
 set `apiGatewayUrl` to the gateway's public URL, and add the frontend's URL to `CORS_ALLOWED_ORIGINS` and to
 the `banking-app` client in Keycloak (redirect URIs and web origins).
 
-Sign-in then uses Keycloak: authorization code flow with PKCE (S256) for the public `banking-app` client,
-tokens in `sessionStorage`, refreshed 30 s before they expire.
+Sign-in uses Keycloak. The app's sign-in form sends the email and password to Keycloak's token endpoint
+(password grant, "Direct access grants" on the public `banking-app` client); **Create an account** opens
+Keycloak's registration page with the authorization code flow and PKCE (S256). Tokens are kept in
+`sessionStorage` and refreshed 30 s before they expire.
 
 ## Structure
 
