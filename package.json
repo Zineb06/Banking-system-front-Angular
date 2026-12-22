@@ -5,9 +5,13 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:demo": "ng build --configuration demo",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "private": true,
   "packageManager": "npm@11.12.1",
