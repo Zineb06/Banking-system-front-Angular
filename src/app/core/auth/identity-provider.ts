@@ -11,15 +11,27 @@ export interface AuthorizeOptions {
   register?: boolean;
 }
 
+/** A sign-in that failed for a reason the person can act on; the message is shown as is. */
+export class SignInError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'SignInError';
+  }
+}
+
 /**
- * Where people sign in. The app always runs the same authorization-code flow:
- * authorizeUrl() -> /auth/callback?code&state -> exchangeCode() -> refresh() ... -> logoutUrl().
- * Keycloak and the mock provider differ only in who answers.
+ * Where people sign in. Two ways, same tokens afterwards:
+ * - the sign-in form: signInWithPassword(email, password);
+ * - the authorization-code flow (sign-up, single sign-on):
+ *   authorizeUrl() -> /auth/callback?code&state -> exchangeCode().
+ * Then refresh() ... -> logoutUrl(). Keycloak and the mock provider differ only in who answers.
  */
 export abstract class IdentityProvider {
   /** true when people pick a demo user instead of typing a password. */
   abstract readonly isMock: boolean;
 
+  /** Checks the credentials. Rejects with a SignInError when they are not accepted. */
+  abstract signInWithPassword(email: string, password: string): Promise<TokenSet>;
   abstract authorizeUrl(options: AuthorizeOptions): string;
   abstract exchangeCode(code: string, codeVerifier: string): Promise<TokenSet>;
   abstract refresh(refreshToken: string): Promise<TokenSet>;
