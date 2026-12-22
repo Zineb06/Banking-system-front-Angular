@@ -70,6 +70,55 @@
   }
 }
 
+.sign-in-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.password {
+  position: relative;
+
+  .input {
+    width: 100%;
+    padding-right: 44px;
+  }
+
+  .reveal {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+  }
+}
+
+.register {
+  margin: 0;
+  text-align: center;
+}
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
 .demo-users {
   display: grid;
   gap: var(--space-3);
