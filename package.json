@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:backend": "ng serve --configuration backend",
     "build": "ng build",
     "build:demo": "ng build --configuration demo",
     "watch": "ng build --watch --configuration development",

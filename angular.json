@@ -102,6 +102,17 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "backend": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.backend.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -118,6 +129,9 @@
             },
             "development": {
               "buildTarget": "banking-system-frontend:build:development"
+            },
+            "backend": {
+              "buildTarget": "banking-system-frontend:build:backend"
             }
           },
           "defaultConfiguration": "development"

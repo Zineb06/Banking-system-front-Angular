@@ -28,10 +28,18 @@ OTP emails show up under **Inbox** in the top bar (Mailpit, `http://localhost:80
 
 ## Connect to the real backend
 
-1. Start the backend (`docker compose up` in the backend repo): gateway on `:8080`, Keycloak on `:8180`.
-2. Set `useMockBackend: false` in `src/environments/environment.ts`.
-3. `npm start`. Calls to `/api/**` are proxied to the gateway by `proxy.conf.json` (the gateway has no CORS
-   configuration, so the proxy keeps the browser on one origin).
+1. Start the [backend](https://github.com/Zineb06/Banking-System-With-Fraud-Detection-Java-Microservices)
+   (see its README, "Getting started"): gateway on `:8080`, Keycloak on `:8180`, Mailpit on `:8025`.
+2. `npm run start:backend` (uses `src/environments/environment.backend.ts`), then open
+   `http://localhost:3000`.
+3. Sign in as `alice@example.com` (customer) or `admin@banking.local` (admin), with the passwords set in the
+   backend's `.env`.
+
+Calls to `/api/**` are forwarded to the gateway by `proxy.conf.json`, so the browser stays on one origin.
+The gateway also allows CORS from the origins in its `CORS_ALLOWED_ORIGINS` setting (default
+`http://localhost:3000` and `http://localhost:5173`), which is what a frontend on another domain needs:
+set `apiGatewayUrl` to the gateway's public URL, and add the frontend's URL to `CORS_ALLOWED_ORIGINS` and to
+the `banking-app` client in Keycloak (redirect URIs and web origins).
 
 Sign-in then uses Keycloak: authorization code flow with PKCE (S256) for the public `banking-app` client,
 tokens in `sessionStorage`, refreshed 30 s before they expire.
