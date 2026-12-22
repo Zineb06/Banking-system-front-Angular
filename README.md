@@ -17,11 +17,11 @@ Port 3000 is one of the redirect URIs of the `banking-app` client in `keycloak/b
 By default the app runs against a **mock backend** (`useMockBackend: true` in
 `src/environments/environment.ts`). Sign in as a demo user:
 
-| User  | Role     | What to try                                                                 |
-| ----- | -------- | --------------------------------------------------------------------------- |
-| Alice | CUSTOMER | Send €9,000 from savings: the fraud check flags it and asks for an OTP      |
-| Bob   | CUSTOMER | Receives Alice's transfers                                                  |
-| Admin | ADMIN    | Audit trail, account lookup, blocking an account                            |
+| User  | Role     | What to try                                                            |
+| ----- | -------- | ---------------------------------------------------------------------- |
+| Alice | CUSTOMER | Send €9,000 from savings: the fraud check flags it and asks for an OTP |
+| Bob   | CUSTOMER | Receives Alice's transfers                                             |
+| Admin | ADMIN    | Audit trail, account lookup, blocking an account                       |
 
 OTP emails show up under **Inbox** in the top bar (Mailpit, `http://localhost:8025`, with the real backend).
 **Reset** puts the demo data back to its starting state.
@@ -71,19 +71,19 @@ Conventions: standalone components, signals and `input()`/`output()`, `OnPush` e
 
 ## Endpoint coverage
 
-| Service      | Endpoint                                   | Where                                   |
-| ------------ | ------------------------------------------ | --------------------------------------- |
-| account      | `POST /accounts`                           | Accounts → Open account                 |
-| account      | `GET /accounts/mine`                       | Dashboard, Accounts, forms              |
-| account      | `GET /accounts/{n}`                        | Account detail                          |
-| account      | `GET /accounts/{n}/balance`                | Account detail → refresh balance        |
-| account      | `PUT /accounts/{n}/block` (admin)          | Account detail → Block account          |
-| transaction  | `POST /transactions/transfer`              | Send money                              |
-| transaction  | `GET /transactions/{id}`                   | Transfer detail, live status polling    |
-| transaction  | `GET /transactions/account/{n}`            | Transactions, Dashboard, Account detail |
-| transaction  | `POST /transactions/{id}/verify?otp=`      | OTP dialog                              |
-| payment      | `POST /payments/create-order`              | Payments → Razorpay Checkout            |
-| audit        | `GET /audit/events` (admin)                | Audit trail, Admin overview, lookup     |
+| Service     | Endpoint                              | Where                                   |
+| ----------- | ------------------------------------- | --------------------------------------- |
+| account     | `POST /accounts`                      | Accounts → Open account                 |
+| account     | `GET /accounts/mine`                  | Dashboard, Accounts, forms              |
+| account     | `GET /accounts/{n}`                   | Account detail                          |
+| account     | `GET /accounts/{n}/balance`           | Account detail → refresh balance        |
+| account     | `PUT /accounts/{n}/block` (admin)     | Account detail → Block account          |
+| transaction | `POST /transactions/transfer`         | Send money                              |
+| transaction | `GET /transactions/{id}`              | Transfer detail, live status polling    |
+| transaction | `GET /transactions/account/{n}`       | Transactions, Dashboard, Account detail |
+| transaction | `POST /transactions/{id}/verify?otp=` | OTP dialog                              |
+| payment     | `POST /payments/create-order`         | Payments → Razorpay Checkout            |
+| audit       | `GET /audit/events` (admin)           | Audit trail, Admin overview, lookup     |
 
 The backend has no "list my payments" or "list all accounts" endpoint: the payments page keeps the
 orders created from the browser, and admins find accounts by number or through the audit trail.
@@ -92,4 +92,20 @@ orders created from the browser, and admins find accounts by number or through t
 
 ```bash
 npm run build        # production build in dist/, uses environment.prod.ts (real backend)
+npm run build:demo   # same optimised build, with the in-browser mock backend (environment.demo.ts)
+npm run test:ci      # unit tests (Vitest), single run
 ```
+
+## Deploy on Vercel
+
+`vercel.json` deploys the **demo build**: a public site that runs entirely in the browser, with the demo
+users, so no backend or Keycloak is needed.
+
+1. On [vercel.com](https://vercel.com), **Add New… → Project** and import this GitHub repository.
+2. Keep the detected settings (they come from `vercel.json`): build `npm run build:demo`, output
+   `dist/banking-system-frontend/browser`, Node 24.
+3. **Deploy**. Every push to `main` then redeploys, and pull requests get a preview URL.
+
+Or from the command line: `npm i -g vercel`, then `vercel` (preview) or `vercel --prod`.
+
+All paths are rewritten to `index.html`, so deep links such as `/transactions/…` work on reload.
