@@ -9,13 +9,16 @@ payments, and the admin audit trail.
 
 ```bash
 npm install
-npm start            # http://localhost:3000
+npm start            # http://localhost:3000, against the real backend (start it first, see below)
+npm run start:demo   # http://localhost:3000, against the in-browser mock backend, nothing else needed
 ```
 
 Port 3000 is one of the redirect URIs of the `banking-app` client in `keycloak/banking-realm.json`.
 
-By default the app runs against a **mock backend** (`useMockBackend: true` in
-`src/environments/environment.ts`). Sign in as a demo user:
+### Demo mode
+
+`npm run start:demo` (and the Vercel deployment) runs against a **mock backend** that follows the same
+rules as the services. Sign in as a demo user:
 
 | User  | Role     | What to try                                                            |
 | ----- | -------- | ---------------------------------------------------------------------- |
@@ -23,17 +26,16 @@ By default the app runs against a **mock backend** (`useMockBackend: true` in
 | Bob   | CUSTOMER | Receives Alice's transfers                                             |
 | Admin | ADMIN    | Audit trail, account lookup, blocking an account                       |
 
-OTP emails show up under **Inbox** in the top bar (Mailpit, `http://localhost:8025`, with the real backend).
-**Reset** puts the demo data back to its starting state.
+OTP emails show up under **Inbox** in the top bar. **Reset** puts the demo data back to its starting state.
 
 ## Connect to the real backend
 
 1. Start the [backend](https://github.com/Zineb06/Banking-System-With-Fraud-Detection-Java-Microservices)
    (see its README, "Getting started"): gateway on `:8080`, Keycloak on `:8180`, Mailpit on `:8025`.
-2. `npm run start:backend` (uses `src/environments/environment.backend.ts`), then open
-   `http://localhost:3000`.
+2. `npm start` (uses `src/environments/environment.backend.ts`), then open `http://localhost:3000`.
 3. Sign in as `alice@example.com` (customer) or `admin@banking.local` (admin), with the passwords set in the
-   backend's `.env`.
+   backend's `.env`, or create an account from the sign-in page. OTP emails arrive in Mailpit,
+   `http://localhost:8025`.
 
 Calls to `/api/**` are forwarded to the gateway by `proxy.conf.json`, so the browser stays on one origin.
 The gateway also allows CORS from the origins in its `CORS_ALLOWED_ORIGINS` setting (default
